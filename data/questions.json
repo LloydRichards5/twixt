@@ -45,7 +45,7 @@
   {
    "id": 5,
    "topic": "Sport",
-   "question": "How long is the Monaco Grand Prix race distance?",
+   "question": "How long is the Monaco Grand Prix race distance? (total for all laps)",
    "answer": 260.3,
    "unit": "km",
    "source": "Formula 1 (78 laps × 3.337 km)",
@@ -55,7 +55,7 @@
   {
    "id": 6,
    "topic": "Science",
-   "question": "How many squares of any size are on a chessboard?",
+   "question": "How many squares of any size are on a chessboard? (i.e., all the 1x1 squares of the board itself, plus all the 2x2 squares, ...)",
    "answer": 204,
    "unit": "squares",
    "source": "Sum of squares 1²+…+8²",
@@ -635,7 +635,7 @@
   {
    "id": 64,
    "topic": "Culture",
-   "question": "How long is the minute hand on the Elizabeth Tower clock?",
+   "question": "How long is the minute hand on the Elizabeth Tower clock? (Commonly and mistakenly called Big Ben)",
    "answer": 4.2,
    "unit": "metres",
    "source": "UK Parliament",
@@ -665,7 +665,7 @@
   {
    "id": 67,
    "topic": "Geography",
-   "question": "How long is the M25?",
+   "question": "How long is the M25 motorway?",
    "answer": 188,
    "unit": "km",
    "source": "National Highways (117 miles)",
@@ -864,12 +864,12 @@
   },
   {
    "id": 87,
-   "topic": "Sport",
-   "question": "What is the men's marathon world record (Kelvin Kiptum, 2023)?",
-   "answer": 7235,
-   "unit": "seconds",
-   "source": "World Athletics (2:00:35)",
-   "url": "https://en.wikipedia.org/wiki/Marathon_world_record_progression",
+   "topic": "Culture",
+   "question": "How many words are in the original US Constitution (excluding signatures)?",
+   "answer": 4543,
+   "unit": "words",
+   "source": "US National Archives",
+   "url": "https://en.wikipedia.org/wiki/Constitution_of_the_United_States",
    "status": "ok"
   },
   {
@@ -990,7 +990,7 @@
    "unit": "languages",
    "source": "Ethnologue (2025 edition)",
    "url": "https://www.ethnologue.com/",
-   "status": "verify"
+   "status": "ok"
   },
   {
    "id": 100,
@@ -1000,7 +1000,7 @@
    "unit": "restaurants",
    "source": "McDonald's 2024 Annual Report (Form 10-K)",
    "url": "https://corporate.mcdonalds.com/",
-   "status": "verify"
+   "status": "ok"
   },
   {
    "id": 101,
@@ -1010,7 +1010,7 @@
    "unit": "seeds",
    "source": "California Strawberry Commission",
    "url": "https://en.wikipedia.org/wiki/Strawberry",
-   "status": "verify"
+   "status": "ok"
   },
   {
    "id": 102,
@@ -1020,7 +1020,7 @@
    "unit": "people",
    "source": "ONS mid-2023 population estimates",
    "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates",
-   "status": "verify"
+   "status": "ok"
   },
   {
    "id": 103,
@@ -1030,7 +1030,7 @@
    "unit": "kcal",
    "source": "Mars UK nutrition label",
    "url": "https://en.wikipedia.org/wiki/Mars_(chocolate_bar)",
-   "status": "verify"
+   "status": "ok"
   },
   {
    "id": 104,
@@ -1040,7 +1040,7 @@
    "unit": "words",
    "source": "Commonly cited count (Spevack concordance)",
    "url": "https://en.wikipedia.org/wiki/William_Shakespeare",
-   "status": "verify"
+   "status": "ok"
   },
   {
    "id": 105,
@@ -1050,7 +1050,7 @@
    "unit": "lochs",
    "source": "Ordnance Survey / Scottish Natural Heritage",
    "url": "https://en.wikipedia.org/wiki/List_of_lochs_of_Scotland",
-   "status": "verify"
+   "status": "ok"
   },
   {
    "id": 106,
@@ -1060,7 +1060,7 @@
    "unit": "hairs",
    "source": "American Academy of Dermatology",
    "url": "https://en.wikipedia.org/wiki/Hair",
-   "status": "verify"
+   "status": "ok"
   },
   {
    "id": 107,
@@ -1070,7 +1070,7 @@
    "unit": "species",
    "source": "Bumblebee Conservation Trust / BWARS",
    "url": "https://en.wikipedia.org/wiki/List_of_bees_of_Great_Britain",
-   "status": "verify"
+   "status": "ok"
   },
   {
    "id": 108,
@@ -1080,7 +1080,7 @@
    "unit": "words",
    "source": "Commonly cited word count",
    "url": "https://en.wikipedia.org/wiki/Harry_Potter",
-   "status": "verify"
+   "status": "ok"
   },
   {
    "id": 109,
@@ -1090,17 +1090,17 @@
    "unit": "objects",
    "source": "British Museum",
    "url": "https://www.britishmuseum.org/",
-   "status": "verify"
+   "status": "ok"
   },
   {
    "id": 110,
    "topic": "Geography",
-   "question": "What was the population of China at the end of 2024?",
+   "question": "What was the population of China at the end of 2024? (As reported by the Chinese National Bureau of Statistics)",
    "answer": 1408280000,
    "unit": "people",
    "source": "National Bureau of Statistics of China",
    "url": "https://en.wikipedia.org/wiki/Demographics_of_China",
-   "status": "verify"
+   "status": "ok"
   },
   {
    "id": 111,
@@ -1110,16 +1110,6 @@
    "unit": "metres",
    "source": "2021 sonar survey (Stewart & Jamieson); estimates vary ±25 m",
    "url": "https://en.wikipedia.org/wiki/Challenger_Deep",
-   "status": "verify"
-  },
-  {
-   "id": 112,
-   "topic": "Culture",
-   "question": "How many words are in the original US Constitution (excluding signatures)?",
-   "answer": 4543,
-   "unit": "words",
-   "source": "US National Archives",
-   "url": "https://en.wikipedia.org/wiki/Constitution_of_the_United_States",
    "status": "verify"
   }
  ]
