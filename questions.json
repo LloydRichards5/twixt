@@ -1,6 +1,6 @@
 {
  "_how_to": "Day 1 = start_date. Each day plays the next 5 questions in list order, so ONLY ADD NEW QUESTIONS AT THE END. Never reorder or delete (that shifts every later day); to replace one, edit it in place. Answers must be positive numbers. Topics with artwork: Space, Geography, Nature, Science, Sport, Culture, Money, Food, Tech.",
- "start_date": "2026-12-10",
+ "start_date": "2026-12-09",
  "questions": [
   {
    "id": 1,
