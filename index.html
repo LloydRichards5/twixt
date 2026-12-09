@@ -54,6 +54,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 label{font-size:13px;color:var(--mute);display:block}
 input{width:100%;font:600 18px Archivo,sans-serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px}
 .read{font-size:13px;min-height:20px;color:var(--mute);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.units{margin:2px 0 14px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--y) 22%,transparent);font-size:15px}.units b{font-weight:800}
 .hint{font-size:13px;color:var(--mute);margin:6px 0 14px}
 .live{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 14px;padding:10px 14px;background:var(--bg);border-radius:12px}
 .live .big{font-size:28px}
@@ -82,7 +83,7 @@ let BANK=[],TW=[];
 {
 // ---- logo: a ruler whose marks spell "twixt" ----
 const LOGO=`<span class="lb">{</span><span class="lw">Twixt</span><span class="lb">}</span>`;
-const FAV=`<svg xmlns="https://url.uk.m.mimecastprotect.com/s/G976CBBrEioW5rxSzfyYu2w4vx?domain=w3.org" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#17181b"/><text x="32" y="45" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="38" fill="#f2c230">{T}</text></svg>`;
+const FAV=`<svg xmlns="https://url.uk.m.mimecastprotect.com/s/VFARCmZqXS2yljMCGf8MuRdQK5?domain=w3.org" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#17181b"/><text x="32" y="45" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="38" fill="#f2c230">{T}</text></svg>`;
 const N=5, T=30;let EPOCH,dayNo=1,QS=[],TL=[];
 const TIERS=[[1.2,10],[1.35,9],[1.6,8],[2,7],[3,6],[5,5],[10,4],[100,3],[1e4,2]];
 const $=s=>document.querySelector(s), app=$('#app');
@@ -113,7 +114,7 @@ Food:()=>`<rect width="400" height="800" fill="#f0b27a"/>${rep(8,i=>`<rect x="${
 Tech:()=>{const r=rng(11);return`<rect width="400" height="800" fill="#0b1730"/>${rep(26,()=>{const x=Math.round(r()*10)*40,y=Math.round(r()*20)*40,d=40+Math.round(r()*3)*40;return`<polyline points="${x},${y} ${x+d},${y} ${x+d},${y+d}" fill="none" stroke="#3a7bd5" stroke-width="3" opacity=".55"/><circle cx="${x+d}" cy="${y+d}" r="6" fill="#6fd3ff"/>`})}<rect x="130" y="330" width="140" height="140" rx="12" fill="#1f3b70" stroke="#6fd3ff" stroke-width="4"/>${rep(6,i=>`<rect x="${144+i*22}" y="312" width="8" height="18" fill="#6fd3ff"/><rect x="${144+i*22}" y="470" width="8" height="18" fill="#6fd3ff"/>`)}<rect x="170" y="370" width="60" height="60" rx="6" fill="#f2c230"/>`}
 };
 let bgOn=0;
-function scene(t){const svg=`<svg xmlns="https://url.uk.m.mimecastprotect.com/s/G976CBBrEioW5rxSzfyYu2w4vx?domain=w3.org" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">${(SC[t]||SC.Home)()}</svg>`;
+function scene(t){const svg=`<svg xmlns="https://url.uk.m.mimecastprotect.com/s/VFARCmZqXS2yljMCGf8MuRdQK5?domain=w3.org" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">${(SC[t]||SC.Home)()}</svg>`;
  const layers=document.querySelectorAll('.bg'),next=layers[1-bgOn];if(layers[bgOn].dataset.t===t)return;
  next.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(svg)}")`;next.dataset.t=t;next.classList.add('on');layers[bgOn].classList.remove('on');bgOn=1-bgOn}
 
@@ -158,12 +159,13 @@ function dots(){return`<div class="dots">${QS.map((_,k)=>`<b class="${k<=st.i?'o
 function ask(){
  const q=QS[st.i];scene(q.topic);if(!st.t0){st.t0=Date.now();save()}let left=Math.max(0,T-Math.floor((Date.now()-st.t0)/1000));
  app.innerHTML=`<div class="card">${dots()}<div class="pill">Question ${st.i+1} of ${N} · ${esc(q.topic)}</div>
- <h2 class="q">${esc(q.q)}</h2>${motto(TL[st.i])}<div class="unit">Answer in ${esc(q.unit||'a number')}</div>
+ <h2 class="q">${esc(q.q)}</h2>${motto(TL[st.i])}
  <div class="timer"><div class="bar" id="bar"><i style="width:${left/T*100}%"></i></div><span class="secs" id="secs">${left}</span></div>
  <form id="f" novalidate><div class="inputs">
-  <div><label for="lo">Lower bound</label><input id="lo" inputmode="text" autocomplete="off" placeholder="e.g. 100m"><div class="read" id="rlo"></div></div>
-  <div><label for="hi">Upper bound</label><input id="hi" inputmode="text" autocomplete="off" placeholder="e.g. 200m"><div class="read" id="rhi"></div></div>
+  <div><label for="lo">Lower bound</label><input id="lo" inputmode="text" autocomplete="off"><div class="read" id="rlo"></div></div>
+  <div><label for="hi">Upper bound</label><input id="hi" inputmode="text" autocomplete="off"><div class="read" id="rhi"></div></div>
  </div>
+ ${unitLine(q)}
  <div class="live"><span>If you're right, you score</span><span class="big" id="pot">–</span></div>
  <div class="err" id="err"></div><button class="btn" type="submit">Lock it in</button><p class="hint" style="margin:10px 0 0;text-align:center">Shorthand works: 150m, 2.5bn, 40k, 8e67</p></form></div>`;
  const lo=$('#lo'),hi=$('#hi');lo.focus();
@@ -179,6 +181,11 @@ function ask(){
  clearInterval(timer);timer=setInterval(()=>{left--;$('#secs').textContent=left;const bar=$('#bar');
   bar.firstChild.style.width=(left/T*100)+'%';bar.classList.toggle('low',left<=10);if(left<=0)finish(true)},1000);if(left<=0)finish(true)}
 
+// Show the format line only for real measurement units (km, kg, %, £…) or scaled units (billion years),
+// not for plain counts like "species" or "people". A question can override with its own "format" text.
+const MEASURES=new Set(['km','km per second','km/h','km²','metres','metres per second','cm','mm','miles','yards','feet','inches','light years','seconds','minutes','hours','days','weeks','years','kg','grams','tonnes','carats','°C','°F','%','£','£ per hour','$','kcal','calories','Scoville units','beats per minute','litres','acres','hectares','mph']);
+function unitLine(q){const u=q.unit||'';const t=q.format||(MEASURES.has(u)||/\b(thousand|million|billion|trillion)\b/.test(u)||/^\w+ per /.test(u)?`Enter both numbers in <b>${esc(u)}</b>`:'');
+ return t?`<div class="units">${q.format?esc(t):t}</div>`:''}
 function strip(q,r,o={}){
  const vals=[q.a];if(r.lo!=null){vals.push(Math.max(r.lo,q.a/1e6),r.hi)}
  const pos=vals.filter(v=>v>0);let mn=Math.min(...pos),mx=Math.max(...pos);
@@ -229,7 +236,7 @@ async function boot(){
  {const l=document.createElement('link');l.rel='icon';l.href='data:image/svg+xml,'+encodeURIComponent(FAV);document.head.appendChild(l)}
  app.innerHTML='<div class="card">Loading today’s questions…</div>';
  try{const [q,t]=await Promise.all(['data/questions.json','data/quotes.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u);return r.json()})));
-  BANK=q.questions.map(x=>({id:x.id,topic:x.topic,q:x.question,a:Number(x.answer),unit:x.unit||'',src:x.source||'',url:x.url||'#'}));
+  BANK=q.questions.map(x=>({id:x.id,topic:x.topic,q:x.question,a:Number(x.answer),unit:x.unit||'',format:x.format||'',src:x.source||'',url:x.url||'#'}));
   TW=t.quotes.map(x=>({t:x.text,w:x.work,s:x.scene||''}));
   const [y,m,d]=q.start_date.split('-').map(Number);EPOCH=new Date(y,m-1,d);
  }catch(e){app.innerHTML='<div class="card">Couldn’t load the questions. Please refresh.</div>';return}
@@ -240,5 +247,4 @@ boot();
 }
 </script>
 </body></html>
-
 

@@ -38,6 +38,7 @@ A daily estimation game. Everyone gets the same five questions each day and brac
 
 - `answer` must be a positive number with no commas or quote marks (e.g. `1500000` or `1.5e6`).
 - `topic` should be one of: Space, Geography, Nature, Science, Sport, Culture, Money, Food, Tech. Any other topic uses the default backdrop.
+- `unit` is shown with the answer. Under the input boxes, players see "Enter both numbers in …" only for measurement units (km, kg, %, £, seconds and so on) or scaled units ("billion years"). Plain counts like "species" or "people" show nothing. To set your own wording, add `"format": "Enter both numbers in millions"`.
 - Mix topics within each block of five so a day doesn't get five sport questions.
 - Avoid questions with year or negative answers: the scoring is ratio-based (upper ÷ lower), so they don't score fairly.
 
