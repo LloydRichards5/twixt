@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Twixt</title>
 <meta name="claude:search" content="A daily estimation game: five questions with exact numeric answers, 30 seconds each to set a lower and upper bound. Tighter brackets that still contain the answer score more, up to 10 points. Each question sits on an illustrated backdrop for its topic (space, sport, nature and so on), with tape-measure yellow accents, with a log-scale bracket strip revealing each answer and its source. Each question carries a different line from Shakespeare using the word twixt. Similar to Wordle-style daily puzzles and calibration quizzes.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Tangerine:wght@700&family=IM+Fell+English&display=swap" rel="stylesheet">
 <style>
 /* VOICE playful, quick, a pub quiz with a stopwatch
    IDEA a tape measure / pair of callipers: you clamp jaws around the truth
@@ -23,7 +23,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .bg{position:fixed;inset:0;background-size:100% 100%;opacity:0;transition:opacity .6s ease;z-index:-1}.bg.on{opacity:1}
 .top{background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:14px;padding:8px 14px;margin-bottom:14px;box-shadow:0 6px 24px rgb(0 0 0/.25);display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
-.logo i{display:block;width:34px;height:22px;background:repeating-linear-gradient(90deg,#17181b 0 2px,transparent 2px 6px) bottom/100% 8px no-repeat,var(--y);border-radius:4px}
+.logo{gap:2px;line-height:1}.lw{font:700 46px/0.9 Tangerine,'IM Fell English',Georgia,serif;color:var(--ink);padding:0 3px;transform:translateY(2px)}.lb{font:400 40px/1 'IM Fell English',Georgia,serif;color:var(--y);-webkit-text-stroke:.5px #b48c14}
 .pill{font-size:13px;color:var(--mute)}
 .motto{font-style:italic;font-size:14px;color:var(--mute);line-height:1.35;margin:0 0 12px;text-wrap:pretty}.motto span{font-style:normal;font-size:12px;white-space:nowrap}
 .card{box-shadow:0 12px 40px rgb(0 0 0/.3);background:color-mix(in srgb,var(--card) 68%,transparent);-webkit-backdrop-filter:blur(6px) saturate(1.2);backdrop-filter:blur(6px) saturate(1.2);border:1px solid var(--line);border-radius:18px;padding:20px}
@@ -32,7 +32,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </style>
 <div class="bg on"></div><div class="bg"></div>
 <div class="wrap">
-<header class="top"><div class="logo"><i></i>Twixt</div><span class="pill" id="dateLbl" style="white-space:nowrap;flex:none"></span></header>
+<header class="top"><div class="logo" id="logo"></div><span class="pill" id="dateLbl" style="white-space:nowrap;flex:none"></span></header>
 <main id="app"></main>
 </div>
 
@@ -42,6 +42,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .rules{display:grid;gap:8px;margin:0 0 18px;padding:0;list-style:none}
 .rules li{display:flex;gap:10px}.rules li span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--y);color:#17181b;font-weight:800;display:grid;place-items:center;font-size:14px}
 .tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:13px;text-align:center;margin:0 0 18px}
+.ex{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}.ex-h{font-size:13px;font-weight:600;color:var(--mute)}.ex-q{font-weight:800;font-size:19px;line-height:1.2;margin:2px 0 2px}
+.ex-row{margin-top:12px}.ex-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ex-pts{font-weight:800;font-size:20px;white-space:nowrap}.ex .strip{height:56px;margin:4px 0 0}.ex .strip .axis{top:26px}.ex .strip .jaw{top:16px;height:30px}.ex .strip .pin{top:4px;height:50px}.ex .strip .pin span{top:-6px}
 .tiers div{background:var(--bg);border-radius:8px;padding:6px 2px}.tiers b{display:block;font-size:17px}
 .q{font-size:clamp(21px,5.4vw,27px);font-weight:800;line-height:1.2;text-wrap:balance;margin:6px 0 4px}
 .unit{color:var(--mute);margin-bottom:14px}
@@ -70,7 +72,7 @@ input{width:100%;font:600 18px Archivo,sans-serif;padding:12px;border-radius:12p
 .row{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;background:var(--bg);border-radius:12px;font-size:14px}
 .row b{font-size:18px}.row .pts{font-weight:800;font-size:18px;white-space:nowrap}
 .total{font-size:clamp(56px,16vw,84px)}
-.share{white-space:pre;font-family:ui-monospace,monospace;background:var(--bg);padding:12px;border-radius:12px;font-size:14px;margin:12px 0}
+.share{white-space:pre;font:15px/1.5 ui-monospace,monospace;background:var(--bg);padding:12px 14px;border-radius:12px;margin:12px 0 6px}.key{font-size:13px;color:var(--mute);margin:0 0 14px}
 .stack2{display:grid;gap:10px}
 .small{font-size:13px;color:var(--mute);margin-top:16px}
 </style>
@@ -78,10 +80,13 @@ input{width:100%;font:600 18px Archivo,sans-serif;padding:12px;border-radius:12p
 <script>
 let BANK=[],TW=[];
 {
+// ---- logo: a ruler whose marks spell "twixt" ----
+const LOGO=`<span class="lb">{</span><span class="lw">Twixt</span><span class="lb">}</span>`;
+const FAV=`<svg xmlns="https://url.uk.m.mimecastprotect.com/s/G976CBBrEioW5rxSzfyYu2w4vx?domain=w3.org" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#17181b"/><text x="32" y="45" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="38" fill="#f2c230">{T}</text></svg>`;
 const N=5, T=30;let EPOCH,dayNo=1,QS=[],TL=[];
 const TIERS=[[1.2,10],[1.35,9],[1.6,8],[2,7],[3,6],[5,5],[10,4],[100,3],[1e4,2]];
 const $=s=>document.querySelector(s), app=$('#app');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&','<':'&lt;','>':'&gt;','"':'&quot;',"'":'''}[c]));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 // ---- daily selection: same 5 for everyone on the same calendar date ----
@@ -108,7 +113,7 @@ Food:()=>`<rect width="400" height="800" fill="#f0b27a"/>${rep(8,i=>`<rect x="${
 Tech:()=>{const r=rng(11);return`<rect width="400" height="800" fill="#0b1730"/>${rep(26,()=>{const x=Math.round(r()*10)*40,y=Math.round(r()*20)*40,d=40+Math.round(r()*3)*40;return`<polyline points="${x},${y} ${x+d},${y} ${x+d},${y+d}" fill="none" stroke="#3a7bd5" stroke-width="3" opacity=".55"/><circle cx="${x+d}" cy="${y+d}" r="6" fill="#6fd3ff"/>`})}<rect x="130" y="330" width="140" height="140" rx="12" fill="#1f3b70" stroke="#6fd3ff" stroke-width="4"/>${rep(6,i=>`<rect x="${144+i*22}" y="312" width="8" height="18" fill="#6fd3ff"/><rect x="${144+i*22}" y="470" width="8" height="18" fill="#6fd3ff"/>`)}<rect x="170" y="370" width="60" height="60" rx="6" fill="#f2c230"/>`}
 };
 let bgOn=0;
-function scene(t){const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">${(SC[t]||SC.Home)()}</svg>`;
+function scene(t){const svg=`<svg xmlns="https://url.uk.m.mimecastprotect.com/s/G976CBBrEioW5rxSzfyYu2w4vx?domain=w3.org" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">${(SC[t]||SC.Home)()}</svg>`;
  const layers=document.querySelectorAll('.bg'),next=layers[1-bgOn];if(layers[bgOn].dataset.t===t)return;
  next.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(svg)}")`;next.dataset.t=t;next.classList.add('on');layers[bgOn].classList.remove('on');bgOn=1-bgOn}
 
@@ -133,14 +138,19 @@ const save=()=>{if(!st.practice)store.set('db-'+key,st)};
 let timer=null;
 
 function intro(){
- scene('Home');app.innerHTML=`<section class="hero card">${motto({t:"At war ’twixt will and will not.",w:"Measure for Measure",s:"2.2"})}<h1>Five numbers. Thirty seconds each. Bracket the truth.</h1>
- <p>Everyone gets the same five questions today. Give a low and a high guess: miss and you score nothing, hit with a tight bracket and you score big.</p>
- <ul class="rules"><li><span>1</span>Type a lower and upper bound. Shorthand works: 150m, 2.5bn, 40k, 8e67.</li>
+ scene('Home');
+ const A=149597871,ex=[['Missed the answer',50e6,100e6],['Safe but wide',10e6,1e9],['Tight and right',140e6,160e6]];
+ app.innerHTML=`<section class="hero card"><h1>Five questions with exact answers. How confident is your guess?</h1>
+ <p>A daily guessing game where your answer is a range. Smaller correct ranges win bigger points.</p>
+ <ul class="rules"><li><span>1</span>For each question give a range you think the answer sits in.</li>
  <li><span>2</span>You have 30 seconds. When time runs out, whatever's entered is locked in.</li>
- <li><span>3</span>Score = how many times bigger your high is than your low.</li></ul>
+ <li><span>3</span>Incorrect ranges score 0. Smaller correct ranges score higher points.</li></ul>
  <div class="tiers">${[['×1.2',10],['×1.6',8],['×3',6],['×10',4],['×10k',2]].map(([r,p])=>`<div><b>${p}</b>≤${r}</div>`).join('')}</div>
  <button class="btn" id="go">${st.i?'Continue':'Start today’s five'}</button>
- <p class="small">Max 50 points a day. Questions drawn from a bank of ${BANK.length}.</p></section>`;
+ <div class="ex"><div class="ex-h">Example</div><div class="ex-q">How far is the Earth from the Sun?</div>
+ <div class="pill">Answer: 149.6 million km</div>
+ ${ex.map(([lab,lo,hi],k)=>{const p=score(lo,hi,A);return`<div class="ex-row"><div class="ex-top"><span><b>${fmt(lo)} – ${fmt(hi)}</b><br><span class="pill">${lab}</span></span><span class="ex-pts" style="color:${p?'var(--g)':'var(--r)'}">${p} pts</span></div>${strip({a:A},{lo,hi},{L:6.85,H:9.15,nolab:k>0,lab:'answer'})}</div>`}).join('')}
+ </div></section>`;
  $('#go').onclick=ask}
 
 function dots(){return`<div class="dots">${QS.map((_,k)=>`<b class="${k<=st.i?'on':''}"></b>`).join('')}</div>`}
@@ -155,7 +165,7 @@ function ask(){
   <div><label for="hi">Upper bound</label><input id="hi" inputmode="text" autocomplete="off" placeholder="e.g. 200m"><div class="read" id="rhi"></div></div>
  </div>
  <div class="live"><span>If you're right, you score</span><span class="big" id="pot">–</span></div>
- <div class="err" id="err"></div><button class="btn" type="submit">Lock it in</button></form></div>`;
+ <div class="err" id="err"></div><button class="btn" type="submit">Lock it in</button><p class="hint" style="margin:10px 0 0;text-align:center">Shorthand works: 150m, 2.5bn, 40k, 8e67</p></form></div>`;
  const lo=$('#lo'),hi=$('#hi');lo.focus();
  const upd=()=>{const a=parse(lo.value),b=parse(hi.value);$('#rlo').textContent=lo.value?fmt(a):'';$('#rhi').textContent=hi.value?fmt(b):'';
   $('#pot').textContent=(isFinite(a)&&isFinite(b)&&b>=a)?tierFor(a,b)+' pts':'–'};
@@ -169,13 +179,13 @@ function ask(){
  clearInterval(timer);timer=setInterval(()=>{left--;$('#secs').textContent=left;const bar=$('#bar');
   bar.firstChild.style.width=(left/T*100)+'%';bar.classList.toggle('low',left<=10);if(left<=0)finish(true)},1000);if(left<=0)finish(true)}
 
-function strip(q,r){
+function strip(q,r,o={}){
  const vals=[q.a];if(r.lo!=null){vals.push(Math.max(r.lo,q.a/1e6),r.hi)}
  const pos=vals.filter(v=>v>0);let mn=Math.min(...pos),mx=Math.max(...pos);
- let L=Math.log10(mn),H=Math.log10(mx);const pad=Math.max(.15,(H-L)*.12);L-=pad;H+=pad;
+ let L=Math.log10(mn),H=Math.log10(mx);const pad=Math.max(.15,(H-L)*.12);L-=pad;H+=pad;if(o.L!=null){L=o.L;H=o.H}
  const x=v=>Math.min(100,Math.max(0,(Math.log10(Math.max(v,10**L))-L)/(H-L)*100));
  const jaw=r.lo!=null?`<div class="jaw" style="left:${x(r.lo)}%;width:${Math.max(.8,x(r.hi)-x(r.lo))}%"></div>`:'';
- const p=x(q.a);return`<div class="strip" aria-hidden="true"><div class="axis"></div>${jaw}<div class="pin ${p>60?'r':''}" style="left:${p}%"><span>${fmt(q.a)}</span></div></div>`}
+ const p=x(q.a);return`<div class="strip" aria-hidden="true"><div class="axis"></div>${jaw}<div class="pin ${p>60?'r':''}" style="left:${p}%">${o.nolab?'':`<span>${o.lab||fmt(q.a)}</span>`}</div></div>`}
 
 function reveal(){
  const q=QS[st.i],r=st.ans[st.i],hit=r.pts>0;scene(q.topic);
@@ -189,20 +199,24 @@ function reveal(){
  <button class="btn" id="nx">${st.i<N-1?'Next question':'See today’s score'}</button></div>`;
  $('#nx').onclick=()=>{st.i++;if(st.i>=N){st.done=true;save();summary()}else{save();ask()}};$('#nx').focus()}
 
+
+
 function summary(){
  scene('Home');const tot=st.ans.reduce((s,a)=>s+a.pts,0),hits=st.ans.filter(a=>a.pts>0).length;
- const sq=p=>p===0?'⬛':p>=9?'🟩':p>=6?'🟨':'🟧';
- const txt=`Twixt ${st.practice?'practice':'#'+dayNo}  ${tot}/50\n${st.ans.map(a=>sq(a.pts)).join('')}  ${hits}/5 bracketed`;
+ const sq=p=>p>=10?'🥇':p>=8?'🥈':p>=6?'🥉':p>=1?'✅':'❌';
+ const txt=`Twixt ${st.practice?'practice':'#'+dayNo}  ${tot}/50\n${st.ans.map(a=>sq(a.pts)).join('')}\ntwixtgame.com`;
  const hist=store.get('db-hist')||{};if(!st.practice){hist[key]=tot;store.set('db-hist',hist)}
  const days=Object.values(hist),avg=days.reduce((a,b)=>a+b,0)/days.length;
  app.innerHTML=`<div class="card"><div class="pill">Today's total</div><div class="big total">${tot}<small style="font-size:22px;color:var(--mute)"> / 50</small></div>
  <div class="pill">${hits} of 5 inside your bounds · ${days.length} day${days.length>1?'s':''} played · average ${avg.toFixed(1)}</div>
  <div class="sum">${QS.map((q,k)=>{const a=st.ans[k];return`<div class="row"><b>${sq(a.pts)}</b><div>${esc(q.q)}<br><span class="pill">${fmt(q.a)} ${esc(q.unit)} · you: ${a.lo==null?'—':fmt(a.lo)+'–'+fmt(a.hi)}</span></div><span class="pts">${a.pts}</span></div>`}).join('')}</div>
- <div class="share" id="sh"></div>
- <div class="stack2"><button class="btn" id="cp">Copy result</button><button class="ghost" id="again">Practise with random questions</button></div>
+ <div class="share" id="sh"></div><div class="key">🥇 10 · 🥈 8–9 · 🥉 6–7 · ✅ 1–5 · ❌ missed</div>
+ <div class="stack2"><button class="btn" id="shr">Share result</button><button class="ghost" id="cp">Copy result</button><button class="ghost" id="again">Practise with random questions</button></div>
  <p class="small">New questions at midnight.</p></div>`;
  $('#sh').textContent=txt;
- $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Select the text above to copy'}};
+ const copy=async b=>{try{await navigator.clipboard.writeText(txt);b.textContent='Copied: paste it into WhatsApp'}catch(e){b.textContent='Select the text above to copy'}};
+ $('#shr').onclick=async()=>{try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e.name==='AbortError')return}copy($('#shr'))};
+ $('#cp').onclick=()=>copy($('#cp'));
  $('#again').onclick=practice}
 
 function practice(){
@@ -211,6 +225,8 @@ function practice(){
 ask()}
 
 async function boot(){
+ $('#logo').innerHTML=LOGO;$('#logo').setAttribute('aria-label','Twixt');
+ {const l=document.createElement('link');l.rel='icon';l.href='data:image/svg+xml,'+encodeURIComponent(FAV);document.head.appendChild(l)}
  app.innerHTML='<div class="card">Loading today’s questions…</div>';
  try{const [q,t]=await Promise.all(['data/questions.json','data/quotes.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u);return r.json()})));
   BANK=q.questions.map(x=>({id:x.id,topic:x.topic,q:x.question,a:Number(x.answer),unit:x.unit||'',src:x.source||'',url:x.url||'#'}));
@@ -224,3 +240,5 @@ boot();
 }
 </script>
 </body></html>
+
+
