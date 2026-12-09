@@ -1,0 +1,1126 @@
+{
+ "_how_to": "Day 1 = start_date. Each day plays the next 5 questions in list order, so ONLY ADD NEW QUESTIONS AT THE END. Never reorder or delete (that shifts every later day); to replace one, edit it in place. Answers must be positive numbers. Topics with artwork: Space, Geography, Nature, Science, Sport, Culture, Money, Food, Tech.",
+ "start_date": "2026-12-10",
+ "questions": [
+  {
+   "id": 1,
+   "topic": "Nature",
+   "question": "Roughly how many flowers must honeybees visit to make one pound of honey?",
+   "answer": 2000000,
+   "unit": "flowers",
+   "source": "US National Honey Board",
+   "url": "https://honey.com/",
+   "status": "ok"
+  },
+  {
+   "id": 2,
+   "topic": "Geography",
+   "question": "How tall is the Shard?",
+   "answer": 310,
+   "unit": "metres",
+   "source": "The Shard (309.6 m)",
+   "url": "https://en.wikipedia.org/wiki/The_Shard",
+   "status": "ok"
+  },
+  {
+   "id": 3,
+   "topic": "Space",
+   "question": "What is the diameter of the Sun?",
+   "answer": 1391400,
+   "unit": "km",
+   "source": "NASA Sun Fact Sheet (mean radius 695,700 km)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+   "status": "ok"
+  },
+  {
+   "id": 4,
+   "topic": "Science",
+   "question": "How fast does sound travel in air at 20°C?",
+   "answer": 343,
+   "unit": "metres per second",
+   "source": "Standard physics tables",
+   "url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+   "status": "ok"
+  },
+  {
+   "id": 5,
+   "topic": "Sport",
+   "question": "How long is the Monaco Grand Prix race distance?",
+   "answer": 260.3,
+   "unit": "km",
+   "source": "Formula 1 (78 laps × 3.337 km)",
+   "url": "https://en.wikipedia.org/wiki/Monaco_Grand_Prix",
+   "status": "ok"
+  },
+  {
+   "id": 6,
+   "topic": "Science",
+   "question": "How many squares of any size are on a chessboard?",
+   "answer": 204,
+   "unit": "squares",
+   "source": "Sum of squares 1²+…+8²",
+   "url": "https://en.wikipedia.org/wiki/Square_pyramidal_number",
+   "status": "ok"
+  },
+  {
+   "id": 7,
+   "topic": "Geography",
+   "question": "How long is the Channel Tunnel?",
+   "answer": 50.45,
+   "unit": "km",
+   "source": "Getlink",
+   "url": "https://en.wikipedia.org/wiki/Channel_Tunnel",
+   "status": "ok"
+  },
+  {
+   "id": 8,
+   "topic": "Culture",
+   "question": "How many keys are on a standard piano?",
+   "answer": 88,
+   "unit": "keys",
+   "source": "Standard instrument",
+   "url": "https://en.wikipedia.org/wiki/Piano",
+   "status": "ok"
+  },
+  {
+   "id": 9,
+   "topic": "Tech",
+   "question": "How many transistors are on Apple's M1 chip?",
+   "answer": 16000000000,
+   "unit": "transistors",
+   "source": "Apple (Nov 2020)",
+   "url": "https://en.wikipedia.org/wiki/Apple_M1",
+   "status": "ok"
+  },
+  {
+   "id": 10,
+   "topic": "Nature",
+   "question": "How old is Methuselah, the oldest known non-clonal tree, in 2026?",
+   "answer": 4858,
+   "unit": "years",
+   "source": "Germinated c. 2833 BC (tree-ring dating)",
+   "url": "https://en.wikipedia.org/wiki/Methuselah_(tree)",
+   "status": "ok"
+  },
+  {
+   "id": 11,
+   "topic": "Geography",
+   "question": "How wide is the Strait of Dover at its narrowest?",
+   "answer": 33.3,
+   "unit": "km",
+   "source": "Encyclopaedia Britannica",
+   "url": "https://en.wikipedia.org/wiki/Strait_of_Dover",
+   "status": "ok"
+  },
+  {
+   "id": 12,
+   "topic": "Science",
+   "question": "How many seconds are in a (non-leap) year?",
+   "answer": 31536000,
+   "unit": "seconds",
+   "source": "365 × 86,400",
+   "url": "https://en.wikipedia.org/wiki/Year",
+   "status": "ok"
+  },
+  {
+   "id": 13,
+   "topic": "Tech",
+   "question": "What was Concorde's top speed?",
+   "answer": 2179,
+   "unit": "km/h",
+   "source": "British Airways / Mach 2.04",
+   "url": "https://en.wikipedia.org/wiki/Concorde",
+   "status": "ok"
+  },
+  {
+   "id": 14,
+   "topic": "Sport",
+   "question": "How many runners finished the 2025 London Marathon (a world record)?",
+   "answer": 56640,
+   "unit": "finishers",
+   "source": "Guinness World Records",
+   "url": "https://www.londonmarathonevents.co.uk/london-marathon/article/2025-tcs-london-marathon-breaks-guinness-world-records-title-largest-number",
+   "status": "ok"
+  },
+  {
+   "id": 15,
+   "topic": "Culture",
+   "question": "How heavy is the Great Bell (Big Ben)?",
+   "answer": 13.7,
+   "unit": "tonnes",
+   "source": "UK Parliament",
+   "url": "https://en.wikipedia.org/wiki/Big_Ben",
+   "status": "ok"
+  },
+  {
+   "id": 16,
+   "topic": "Geography",
+   "question": "How tall is the Elizabeth Tower (Big Ben)?",
+   "answer": 96,
+   "unit": "metres",
+   "source": "UK Parliament",
+   "url": "https://en.wikipedia.org/wiki/Big_Ben",
+   "status": "ok"
+  },
+  {
+   "id": 17,
+   "topic": "Tech",
+   "question": "How many characters could the original tweets contain?",
+   "answer": 140,
+   "unit": "characters",
+   "source": "Twitter",
+   "url": "https://en.wikipedia.org/wiki/Twitter",
+   "status": "ok"
+  },
+  {
+   "id": 18,
+   "topic": "Space",
+   "question": "How many Earth days does it take Mars to orbit the Sun?",
+   "answer": 687,
+   "unit": "days",
+   "source": "NASA Mars Fact Sheet (686.98 days)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+   "status": "ok"
+  },
+  {
+   "id": 19,
+   "topic": "Culture",
+   "question": "How many rooms are in the Palace of Westminster?",
+   "answer": 1100,
+   "unit": "rooms",
+   "source": "UK Parliament",
+   "url": "https://en.wikipedia.org/wiki/Palace_of_Westminster",
+   "status": "ok"
+  },
+  {
+   "id": 20,
+   "topic": "Nature",
+   "question": "How many miles do honeybees fly, in total, to make one pound of honey?",
+   "answer": 55000,
+   "unit": "miles",
+   "source": "US National Honey Board",
+   "url": "https://honey.com/",
+   "status": "ok"
+  },
+  {
+   "id": 21,
+   "topic": "Geography",
+   "question": "How many constituencies elect MPs to the House of Commons?",
+   "answer": 650,
+   "unit": "constituencies",
+   "source": "UK Parliament",
+   "url": "https://en.wikipedia.org/wiki/Constituencies_of_the_Parliament_of_the_United_Kingdom",
+   "status": "ok"
+  },
+  {
+   "id": 22,
+   "topic": "Money",
+   "question": "How much does a £1 coin weigh?",
+   "answer": 8.75,
+   "unit": "grams",
+   "source": "The Royal Mint",
+   "url": "https://en.wikipedia.org/wiki/One_pound_(British_coin)",
+   "status": "ok"
+  },
+  {
+   "id": 23,
+   "topic": "Space",
+   "question": "How long does sunlight take to reach Earth?",
+   "answer": 499,
+   "unit": "seconds",
+   "source": "Derived: 1 AU ÷ speed of light",
+   "url": "https://en.wikipedia.org/wiki/Astronomical_unit",
+   "status": "ok"
+  },
+  {
+   "id": 24,
+   "topic": "Culture",
+   "question": "How tall is the Eiffel Tower, including antennas?",
+   "answer": 330,
+   "unit": "metres",
+   "source": "Société d'Exploitation de la Tour Eiffel",
+   "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+   "status": "ok"
+  },
+  {
+   "id": 25,
+   "topic": "Sport",
+   "question": "How many UK viewers watched the 1966 World Cup final on TV?",
+   "answer": 32300000,
+   "unit": "viewers",
+   "source": "BARB / BBC",
+   "url": "https://en.wikipedia.org/wiki/1966_FIFA_World_Cup_final",
+   "status": "ok"
+  },
+  {
+   "id": 26,
+   "topic": "Geography",
+   "question": "How long is the Great Wall of China, including all branches?",
+   "answer": 21196,
+   "unit": "km",
+   "source": "China State Administration of Cultural Heritage, 2012",
+   "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+   "status": "ok"
+  },
+  {
+   "id": 27,
+   "topic": "Food",
+   "question": "How many cups of tea do Britons drink each day?",
+   "answer": 100000000,
+   "unit": "cups",
+   "source": "UK Tea & Infusions Association",
+   "url": "https://www.tea.co.uk/",
+   "status": "ok"
+  },
+  {
+   "id": 28,
+   "topic": "Space",
+   "question": "How fast does the Earth travel around the Sun?",
+   "answer": 29.78,
+   "unit": "km per second",
+   "source": "NASA Earth Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "status": "ok"
+  },
+  {
+   "id": 29,
+   "topic": "Culture",
+   "question": "How many seats are there in the House of Commons chamber?",
+   "answer": 427,
+   "unit": "seats",
+   "source": "UK Parliament",
+   "url": "https://en.wikipedia.org/wiki/House_of_Commons_of_the_United_Kingdom",
+   "status": "ok"
+  },
+  {
+   "id": 30,
+   "topic": "Sport",
+   "question": "How long is a cricket pitch, stumps to stumps?",
+   "answer": 22,
+   "unit": "yards",
+   "source": "MCC Laws of Cricket",
+   "url": "https://en.wikipedia.org/wiki/Cricket_pitch",
+   "status": "ok"
+  },
+  {
+   "id": 31,
+   "topic": "Geography",
+   "question": "How many countries are there in Africa (UN members)?",
+   "answer": 54,
+   "unit": "countries",
+   "source": "United Nations",
+   "url": "https://en.wikipedia.org/wiki/List_of_African_countries_by_population",
+   "status": "ok"
+  },
+  {
+   "id": 32,
+   "topic": "Science",
+   "question": "How many protons are in an atom of gold?",
+   "answer": 79,
+   "unit": "protons",
+   "source": "IUPAC",
+   "url": "https://en.wikipedia.org/wiki/Gold",
+   "status": "ok"
+  },
+  {
+   "id": 33,
+   "topic": "Nature",
+   "question": "How many muscles are in each of a cat's ears?",
+   "answer": 32,
+   "unit": "muscles",
+   "source": "Veterinary anatomy references",
+   "url": "https://en.wikipedia.org/wiki/Cat_anatomy",
+   "status": "ok"
+  },
+  {
+   "id": 34,
+   "topic": "Culture",
+   "question": "How many UK number-one singles did the Beatles have?",
+   "answer": 17,
+   "unit": "number ones",
+   "source": "Official Charts Company",
+   "url": "https://en.wikipedia.org/wiki/The_Beatles_discography",
+   "status": "ok"
+  },
+  {
+   "id": 35,
+   "topic": "Tech",
+   "question": "How many transistors were on the Intel 4004, the first commercial microprocessor?",
+   "answer": 2300,
+   "unit": "transistors",
+   "source": "Intel",
+   "url": "https://en.wikipedia.org/wiki/Intel_4004",
+   "status": "ok"
+  },
+  {
+   "id": 36,
+   "topic": "Science",
+   "question": "How many possible IPv4 internet addresses are there?",
+   "answer": 4294967296,
+   "unit": "addresses",
+   "source": "2³²",
+   "url": "https://en.wikipedia.org/wiki/IPv4",
+   "status": "ok"
+  },
+  {
+   "id": 37,
+   "topic": "Geography",
+   "question": "How long is the River Nile?",
+   "answer": 6650,
+   "unit": "km",
+   "source": "Encyclopaedia Britannica",
+   "url": "https://en.wikipedia.org/wiki/Nile",
+   "status": "ok"
+  },
+  {
+   "id": 38,
+   "topic": "Nature",
+   "question": "How hot is the Carolina Reaper, the record-holding chilli (average)?",
+   "answer": 1641183,
+   "unit": "Scoville units",
+   "source": "Guinness World Records (2017)",
+   "url": "https://en.wikipedia.org/wiki/Carolina_Reaper",
+   "status": "ok"
+  },
+  {
+   "id": 39,
+   "topic": "Culture",
+   "question": "How many steps are there to the top of the Eiffel Tower?",
+   "answer": 1665,
+   "unit": "steps",
+   "source": "Société d'Exploitation de la Tour Eiffel",
+   "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+   "status": "ok"
+  },
+  {
+   "id": 40,
+   "topic": "Sport",
+   "question": "How many Premier League goals did Alan Shearer score?",
+   "answer": 260,
+   "unit": "goals",
+   "source": "Premier League",
+   "url": "https://en.wikipedia.org/wiki/Alan_Shearer",
+   "status": "ok"
+  },
+  {
+   "id": 41,
+   "topic": "Nature",
+   "question": "How many vertebrae are in a giraffe's neck?",
+   "answer": 7,
+   "unit": "vertebrae",
+   "source": "Standard mammalian anatomy",
+   "url": "https://en.wikipedia.org/wiki/Giraffe",
+   "status": "ok"
+  },
+  {
+   "id": 42,
+   "topic": "Culture",
+   "question": "How many carats was the Cullinan diamond, the largest rough gem diamond ever found?",
+   "answer": 3106,
+   "unit": "carats",
+   "source": "Royal Collection Trust",
+   "url": "https://en.wikipedia.org/wiki/Cullinan_Diamond",
+   "status": "ok"
+  },
+  {
+   "id": 43,
+   "topic": "Geography",
+   "question": "How big is Hyde Park?",
+   "answer": 350,
+   "unit": "acres",
+   "source": "The Royal Parks",
+   "url": "https://en.wikipedia.org/wiki/Hyde_Park,_London",
+   "status": "ok"
+  },
+  {
+   "id": 44,
+   "topic": "Sport",
+   "question": "How many Olympic gold medals did Michael Phelps win?",
+   "answer": 23,
+   "unit": "golds",
+   "source": "IOC",
+   "url": "https://en.wikipedia.org/wiki/Michael_Phelps",
+   "status": "ok"
+  },
+  {
+   "id": 45,
+   "topic": "Science",
+   "question": "How many elements are in the periodic table (named and confirmed)?",
+   "answer": 118,
+   "unit": "elements",
+   "source": "IUPAC",
+   "url": "https://en.wikipedia.org/wiki/Periodic_table",
+   "status": "ok"
+  },
+  {
+   "id": 46,
+   "topic": "Space",
+   "question": "How far away is Proxima Centauri, the nearest star after the Sun?",
+   "answer": 4.25,
+   "unit": "light years",
+   "source": "ESA / Gaia (4.2465 ly)",
+   "url": "https://en.wikipedia.org/wiki/Proxima_Centauri",
+   "status": "ok"
+  },
+  {
+   "id": 47,
+   "topic": "Geography",
+   "question": "How many time zones does Russia span?",
+   "answer": 11,
+   "unit": "time zones",
+   "source": "Russian federal law on time",
+   "url": "https://en.wikipedia.org/wiki/Time_in_Russia",
+   "status": "ok"
+  },
+  {
+   "id": 48,
+   "topic": "Nature",
+   "question": "How many ants are there on Earth?",
+   "answer": 20000000000000000,
+   "unit": "ants",
+   "source": "Schultheiss et al., PNAS (2022)",
+   "url": "https://en.wikipedia.org/wiki/Ant",
+   "status": "ok"
+  },
+  {
+   "id": 49,
+   "topic": "Science",
+   "question": "How many chromosomes are in a typical human cell?",
+   "answer": 46,
+   "unit": "chromosomes",
+   "source": "Standard human genetics",
+   "url": "https://en.wikipedia.org/wiki/Karyotype",
+   "status": "ok"
+  },
+  {
+   "id": 50,
+   "topic": "Culture",
+   "question": "How many rooms are in Buckingham Palace?",
+   "answer": 775,
+   "unit": "rooms",
+   "source": "The Royal Family / Royal Collection Trust",
+   "url": "https://en.wikipedia.org/wiki/Buckingham_Palace",
+   "status": "ok"
+  },
+  {
+   "id": 51,
+   "topic": "Space",
+   "question": "How many Earths could fit inside the Sun, by volume?",
+   "answer": 1304000,
+   "unit": "Earths",
+   "source": "NASA Sun Fact Sheet (volume ratio)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+   "status": "ok"
+  },
+  {
+   "id": 52,
+   "topic": "Geography",
+   "question": "How many letters are in the full name of the Welsh village Llanfair…gogogoch?",
+   "answer": 58,
+   "unit": "letters",
+   "source": "Guinness World Records",
+   "url": "https://en.wikipedia.org/wiki/Llanfairpwllgwyngyll",
+   "status": "ok"
+  },
+  {
+   "id": 53,
+   "topic": "Nature",
+   "question": "How fast does a peregrine falcon fly in a hunting dive (record)?",
+   "answer": 389,
+   "unit": "km/h",
+   "source": "National Geographic / recorded 242 mph",
+   "url": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+   "status": "ok"
+  },
+  {
+   "id": 54,
+   "topic": "Science",
+   "question": "How many pixels are on a 4K UHD screen?",
+   "answer": 8294400,
+   "unit": "pixels",
+   "source": "3,840 × 2,160",
+   "url": "https://en.wikipedia.org/wiki/4K_resolution",
+   "status": "ok"
+  },
+  {
+   "id": 55,
+   "topic": "Culture",
+   "question": "How long is the Bayeux Tapestry?",
+   "answer": 68.38,
+   "unit": "metres",
+   "source": "Bayeux Museum",
+   "url": "https://en.wikipedia.org/wiki/Bayeux_Tapestry",
+   "status": "ok"
+  },
+  {
+   "id": 56,
+   "topic": "Space",
+   "question": "How fast does light travel in a vacuum?",
+   "answer": 299792,
+   "unit": "km per second",
+   "source": "BIPM SI definition (299,792.458 km/s)",
+   "url": "https://en.wikipedia.org/wiki/Speed_of_light",
+   "status": "ok"
+  },
+  {
+   "id": 57,
+   "topic": "Geography",
+   "question": "How tall is the Burj Khalifa?",
+   "answer": 828,
+   "unit": "metres",
+   "source": "CTBUH",
+   "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "status": "ok"
+  },
+  {
+   "id": 58,
+   "topic": "Money",
+   "question": "What is the maximum number of bitcoins that can ever exist?",
+   "answer": 21000000,
+   "unit": "bitcoins",
+   "source": "Bitcoin protocol",
+   "url": "https://en.wikipedia.org/wiki/Bitcoin",
+   "status": "ok"
+  },
+  {
+   "id": 59,
+   "topic": "Nature",
+   "question": "How many eggs can a queen honeybee lay in a day at peak season?",
+   "answer": 2000,
+   "unit": "eggs",
+   "source": "British Beekeepers Association",
+   "url": "https://en.wikipedia.org/wiki/Queen_bee",
+   "status": "ok"
+  },
+  {
+   "id": 60,
+   "topic": "Tech",
+   "question": "How long is a Boeing 747-400?",
+   "answer": 70.6,
+   "unit": "metres",
+   "source": "Boeing",
+   "url": "https://en.wikipedia.org/wiki/Boeing_747-400",
+   "status": "ok"
+  },
+  {
+   "id": 61,
+   "topic": "Space",
+   "question": "How heavy is the Hubble Space Telescope?",
+   "answer": 12247,
+   "unit": "kg",
+   "source": "NASA Hubble facts (27,000 lb)",
+   "url": "https://science.nasa.gov/mission/hubble/",
+   "status": "ok"
+  },
+  {
+   "id": 62,
+   "topic": "Geography",
+   "question": "What is the straight-line distance from London to Sydney?",
+   "answer": 16994,
+   "unit": "km",
+   "source": "Great-circle calculation (city centres)",
+   "url": "https://en.wikipedia.org/wiki/Great-circle_distance",
+   "status": "ok"
+  },
+  {
+   "id": 63,
+   "topic": "Nature",
+   "question": "How tall is Hyperion, the world's tallest known living tree?",
+   "answer": 116,
+   "unit": "metres",
+   "source": "2019 measurement (116.07 m)",
+   "url": "https://en.wikipedia.org/wiki/Hyperion_(tree)",
+   "status": "ok"
+  },
+  {
+   "id": 64,
+   "topic": "Culture",
+   "question": "How long is the minute hand on the Elizabeth Tower clock?",
+   "answer": 4.2,
+   "unit": "metres",
+   "source": "UK Parliament",
+   "url": "https://en.wikipedia.org/wiki/Big_Ben",
+   "status": "ok"
+  },
+  {
+   "id": 65,
+   "topic": "Tech",
+   "question": "What is the maximum certified seating on an Airbus A380?",
+   "answer": 853,
+   "unit": "seats",
+   "source": "Airbus / EASA type certificate",
+   "url": "https://en.wikipedia.org/wiki/Airbus_A380",
+   "status": "ok"
+  },
+  {
+   "id": 66,
+   "topic": "Space",
+   "question": "How many people have walked on the Moon?",
+   "answer": 12,
+   "unit": "people",
+   "source": "NASA Apollo programme",
+   "url": "https://en.wikipedia.org/wiki/List_of_Apollo_astronauts",
+   "status": "ok"
+  },
+  {
+   "id": 67,
+   "topic": "Geography",
+   "question": "How long is the M25?",
+   "answer": 188,
+   "unit": "km",
+   "source": "National Highways (117 miles)",
+   "url": "https://en.wikipedia.org/wiki/M25_motorway",
+   "status": "ok"
+  },
+  {
+   "id": 68,
+   "topic": "Nature",
+   "question": "How many trees are there on Earth?",
+   "answer": 3040000000000,
+   "unit": "trees",
+   "source": "Crowther et al., Nature (2015)",
+   "url": "https://en.wikipedia.org/wiki/Tree",
+   "status": "ok"
+  },
+  {
+   "id": 69,
+   "topic": "Science",
+   "question": "How many neurons are in the human brain?",
+   "answer": 86000000000,
+   "unit": "neurons",
+   "source": "Azevedo et al. (2009)",
+   "url": "https://en.wikipedia.org/wiki/Neuron",
+   "status": "ok"
+  },
+  {
+   "id": 70,
+   "topic": "Sport",
+   "question": "What top speed did Usain Bolt reach in his 100m world record?",
+   "answer": 44.72,
+   "unit": "km/h",
+   "source": "IAAF biomechanics report, Berlin 2009",
+   "url": "https://en.wikipedia.org/wiki/Usain_Bolt",
+   "status": "ok"
+  },
+  {
+   "id": 71,
+   "topic": "Space",
+   "question": "How far is the Moon from the Earth, on average?",
+   "answer": 384400,
+   "unit": "km",
+   "source": "NASA Moon Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "status": "ok"
+  },
+  {
+   "id": 72,
+   "topic": "Science",
+   "question": "How many bones are in the adult human body?",
+   "answer": 206,
+   "unit": "bones",
+   "source": "Gray's Anatomy",
+   "url": "https://en.wikipedia.org/wiki/List_of_bones_of_the_human_skeleton",
+   "status": "ok"
+  },
+  {
+   "id": 73,
+   "topic": "Geography",
+   "question": "What is the land area of Wales?",
+   "answer": 20779,
+   "unit": "km²",
+   "source": "ONS Standard Area Measurements",
+   "url": "https://en.wikipedia.org/wiki/Wales",
+   "status": "ok"
+  },
+  {
+   "id": 74,
+   "topic": "Nature",
+   "question": "How fast can a hummingbird's heart beat?",
+   "answer": 1260,
+   "unit": "beats per minute",
+   "source": "Smithsonian / blue-throated hummingbird",
+   "url": "https://en.wikipedia.org/wiki/Hummingbird",
+   "status": "ok"
+  },
+  {
+   "id": 75,
+   "topic": "Sport",
+   "question": "How much did each Wimbledon singles champion win in 2025?",
+   "answer": 3000000,
+   "unit": "£",
+   "source": "All England Club",
+   "url": "https://www.wimbledon.com/",
+   "status": "ok"
+  },
+  {
+   "id": 76,
+   "topic": "Space",
+   "question": "How old is the Earth?",
+   "answer": 4.54,
+   "unit": "billion years",
+   "source": "USGS / Dalrymple (4.54 ± 0.05 bn)",
+   "url": "https://en.wikipedia.org/wiki/Age_of_Earth",
+   "status": "ok"
+  },
+  {
+   "id": 77,
+   "topic": "Science",
+   "question": "At what temperature does iron melt?",
+   "answer": 1538,
+   "unit": "°C",
+   "source": "CRC Handbook of Chemistry and Physics",
+   "url": "https://en.wikipedia.org/wiki/Iron",
+   "status": "ok"
+  },
+  {
+   "id": 78,
+   "topic": "Sport",
+   "question": "How long is a marathon?",
+   "answer": 42.195,
+   "unit": "km",
+   "source": "World Athletics",
+   "url": "https://en.wikipedia.org/wiki/Marathon",
+   "status": "ok"
+  },
+  {
+   "id": 79,
+   "topic": "Money",
+   "question": "What is the UK National Living Wage from April 2026?",
+   "answer": 12.71,
+   "unit": "£ per hour",
+   "source": "GOV.UK / Low Pay Commission",
+   "url": "https://www.gov.uk/government/news/national-living-wage-increases-to-1271-per-hour",
+   "status": "ok"
+  },
+  {
+   "id": 80,
+   "topic": "Geography",
+   "question": "What is the area of Greenland?",
+   "answer": 2166086,
+   "unit": "km²",
+   "source": "Statistics Greenland / CIA World Factbook",
+   "url": "https://en.wikipedia.org/wiki/Greenland",
+   "status": "ok"
+  },
+  {
+   "id": 81,
+   "topic": "Space",
+   "question": "How long did the Apollo 11 mission last, launch to splashdown?",
+   "answer": 195.3,
+   "unit": "hours",
+   "source": "NASA (195 h 18 min)",
+   "url": "https://en.wikipedia.org/wiki/Apollo_11",
+   "status": "ok"
+  },
+  {
+   "id": 82,
+   "topic": "Sport",
+   "question": "How wide is a football goal?",
+   "answer": 7.32,
+   "unit": "metres",
+   "source": "IFAB Laws of the Game (8 yards)",
+   "url": "https://en.wikipedia.org/wiki/Goal_(sports)",
+   "status": "ok"
+  },
+  {
+   "id": 83,
+   "topic": "Nature",
+   "question": "How many hearts does an octopus have?",
+   "answer": 3,
+   "unit": "hearts",
+   "source": "Standard cephalopod anatomy",
+   "url": "https://en.wikipedia.org/wiki/Octopus",
+   "status": "ok"
+  },
+  {
+   "id": 84,
+   "topic": "Science",
+   "question": "How many ways can a standard 52-card deck be shuffled?",
+   "answer": 8.07e+67,
+   "unit": "orderings",
+   "source": "52! (factorial)",
+   "url": "https://en.wikipedia.org/wiki/Factorial",
+   "status": "ok"
+  },
+  {
+   "id": 85,
+   "topic": "Geography",
+   "question": "What is the straight-line distance from London to New York?",
+   "answer": 5570,
+   "unit": "km",
+   "source": "Great-circle calculation (city centres)",
+   "url": "https://en.wikipedia.org/wiki/Great-circle_distance",
+   "status": "ok"
+  },
+  {
+   "id": 86,
+   "topic": "Space",
+   "question": "How far is the Earth from the Sun, on average?",
+   "answer": 149597871,
+   "unit": "km",
+   "source": "IAU 2012 Resolution B2 (1 astronomical unit)",
+   "url": "https://en.wikipedia.org/wiki/Astronomical_unit",
+   "status": "ok"
+  },
+  {
+   "id": 87,
+   "topic": "Sport",
+   "question": "What is the men's marathon world record (Kelvin Kiptum, 2023)?",
+   "answer": 7235,
+   "unit": "seconds",
+   "source": "World Athletics (2:00:35)",
+   "url": "https://en.wikipedia.org/wiki/Marathon_world_record_progression",
+   "status": "ok"
+  },
+  {
+   "id": 88,
+   "topic": "Science",
+   "question": "What percentage of Earth's water is fresh water?",
+   "answer": 2.5,
+   "unit": "%",
+   "source": "USGS Water Science School",
+   "url": "https://en.wikipedia.org/wiki/Fresh_water",
+   "status": "ok"
+  },
+  {
+   "id": 89,
+   "topic": "Geography",
+   "question": "How long is Hadrian's Wall?",
+   "answer": 73,
+   "unit": "miles",
+   "source": "English Heritage",
+   "url": "https://en.wikipedia.org/wiki/Hadrian%27s_Wall",
+   "status": "ok"
+  },
+  {
+   "id": 90,
+   "topic": "Space",
+   "question": "What is the Earth's circumference at the equator?",
+   "answer": 40075,
+   "unit": "km",
+   "source": "NASA Earth Fact Sheet / WGS84",
+   "url": "https://en.wikipedia.org/wiki/Earth%27s_circumference",
+   "status": "ok"
+  },
+  {
+   "id": 91,
+   "topic": "Geography",
+   "question": "How tall is Mount Everest?",
+   "answer": 8849,
+   "unit": "metres",
+   "source": "China–Nepal joint survey, 2020",
+   "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+   "status": "ok"
+  },
+  {
+   "id": 92,
+   "topic": "Sport",
+   "question": "How high is a basketball hoop?",
+   "answer": 305,
+   "unit": "cm",
+   "source": "FIBA (10 feet)",
+   "url": "https://en.wikipedia.org/wiki/Basketball",
+   "status": "ok"
+  },
+  {
+   "id": 93,
+   "topic": "Geography",
+   "question": "How deep is Lake Baikal at its deepest point?",
+   "answer": 1642,
+   "unit": "metres",
+   "source": "Encyclopaedia Britannica",
+   "url": "https://en.wikipedia.org/wiki/Lake_Baikal",
+   "status": "ok"
+  },
+  {
+   "id": 94,
+   "topic": "Sport",
+   "question": "What is the capacity of Wembley Stadium?",
+   "answer": 90000,
+   "unit": "seats",
+   "source": "Wembley Stadium",
+   "url": "https://en.wikipedia.org/wiki/Wembley_Stadium",
+   "status": "ok"
+  },
+  {
+   "id": 95,
+   "topic": "Geography",
+   "question": "How many stations are on the London Underground?",
+   "answer": 272,
+   "unit": "stations",
+   "source": "Transport for London",
+   "url": "https://en.wikipedia.org/wiki/List_of_London_Underground_stations",
+   "status": "ok"
+  },
+  {
+   "id": 96,
+   "topic": "Sport",
+   "question": "How many laps is the British Grand Prix?",
+   "answer": 52,
+   "unit": "laps",
+   "source": "Formula 1",
+   "url": "https://en.wikipedia.org/wiki/British_Grand_Prix",
+   "status": "ok"
+  },
+  {
+   "id": 97,
+   "topic": "Geography",
+   "question": "What was London's population at the 2021 Census?",
+   "answer": 8799800,
+   "unit": "people",
+   "source": "ONS Census 2021",
+   "url": "https://en.wikipedia.org/wiki/Demography_of_London",
+   "status": "ok"
+  },
+  {
+   "id": 98,
+   "topic": "Geography",
+   "question": "How long is the River Thames?",
+   "answer": 346,
+   "unit": "km",
+   "source": "Environment Agency (215 miles)",
+   "url": "https://en.wikipedia.org/wiki/River_Thames",
+   "status": "ok"
+  },
+  {
+   "id": 99,
+   "topic": "Culture",
+   "question": "How many languages are spoken in the world today?",
+   "answer": 7159,
+   "unit": "languages",
+   "source": "Ethnologue (2025 edition)",
+   "url": "https://www.ethnologue.com/",
+   "status": "verify"
+  },
+  {
+   "id": 100,
+   "topic": "Money",
+   "question": "How many McDonald's restaurants were there worldwide at the end of 2024?",
+   "answer": 43477,
+   "unit": "restaurants",
+   "source": "McDonald's 2024 Annual Report (Form 10-K)",
+   "url": "https://corporate.mcdonalds.com/",
+   "status": "verify"
+  },
+  {
+   "id": 101,
+   "topic": "Nature",
+   "question": "How many seeds are on the outside of an average strawberry?",
+   "answer": 200,
+   "unit": "seeds",
+   "source": "California Strawberry Commission",
+   "url": "https://en.wikipedia.org/wiki/Strawberry",
+   "status": "verify"
+  },
+  {
+   "id": 102,
+   "topic": "Geography",
+   "question": "What was the UK population in mid-2023?",
+   "answer": 68265209,
+   "unit": "people",
+   "source": "ONS mid-2023 population estimates",
+   "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates",
+   "status": "verify"
+  },
+  {
+   "id": 103,
+   "topic": "Food",
+   "question": "How many calories are in a standard 51g Mars bar?",
+   "answer": 228,
+   "unit": "kcal",
+   "source": "Mars UK nutrition label",
+   "url": "https://en.wikipedia.org/wiki/Mars_(chocolate_bar)",
+   "status": "verify"
+  },
+  {
+   "id": 104,
+   "topic": "Culture",
+   "question": "How many words did Shakespeare write in his collected works?",
+   "answer": 884647,
+   "unit": "words",
+   "source": "Commonly cited count (Spevack concordance)",
+   "url": "https://en.wikipedia.org/wiki/William_Shakespeare",
+   "status": "verify"
+  },
+  {
+   "id": 105,
+   "topic": "Geography",
+   "question": "How many freshwater lochs are there in Scotland?",
+   "answer": 31460,
+   "unit": "lochs",
+   "source": "Ordnance Survey / Scottish Natural Heritage",
+   "url": "https://en.wikipedia.org/wiki/List_of_lochs_of_Scotland",
+   "status": "verify"
+  },
+  {
+   "id": 106,
+   "topic": "Science",
+   "question": "How many hairs are on the average human scalp?",
+   "answer": 100000,
+   "unit": "hairs",
+   "source": "American Academy of Dermatology",
+   "url": "https://en.wikipedia.org/wiki/Hair",
+   "status": "verify"
+  },
+  {
+   "id": 107,
+   "topic": "Nature",
+   "question": "How many species of bee are found in the UK?",
+   "answer": 270,
+   "unit": "species",
+   "source": "Bumblebee Conservation Trust / BWARS",
+   "url": "https://en.wikipedia.org/wiki/List_of_bees_of_Great_Britain",
+   "status": "verify"
+  },
+  {
+   "id": 108,
+   "topic": "Culture",
+   "question": "How many words are in the seven Harry Potter books combined?",
+   "answer": 1084170,
+   "unit": "words",
+   "source": "Commonly cited word count",
+   "url": "https://en.wikipedia.org/wiki/Harry_Potter",
+   "status": "verify"
+  },
+  {
+   "id": 109,
+   "topic": "Culture",
+   "question": "How many objects are in the British Museum's collection?",
+   "answer": 8000000,
+   "unit": "objects",
+   "source": "British Museum",
+   "url": "https://www.britishmuseum.org/",
+   "status": "verify"
+  },
+  {
+   "id": 110,
+   "topic": "Geography",
+   "question": "What was the population of China at the end of 2024?",
+   "answer": 1408280000,
+   "unit": "people",
+   "source": "National Bureau of Statistics of China",
+   "url": "https://en.wikipedia.org/wiki/Demographics_of_China",
+   "status": "verify"
+  },
+  {
+   "id": 111,
+   "topic": "Geography",
+   "question": "How deep is the Challenger Deep, the deepest point in the ocean?",
+   "answer": 10935,
+   "unit": "metres",
+   "source": "2021 sonar survey (Stewart & Jamieson); estimates vary ±25 m",
+   "url": "https://en.wikipedia.org/wiki/Challenger_Deep",
+   "status": "verify"
+  },
+  {
+   "id": 112,
+   "topic": "Culture",
+   "question": "How many words are in the original US Constitution (excluding signatures)?",
+   "answer": 4543,
+   "unit": "words",
+   "source": "US National Archives",
+   "url": "https://en.wikipedia.org/wiki/Constitution_of_the_United_States",
+   "status": "verify"
+  }
+ ]
+}

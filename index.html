@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twixt</title>
+<meta name="claude:search" content="A daily estimation game: five questions with exact numeric answers, 30 seconds each to set a lower and upper bound. Tighter brackets that still contain the answer score more, up to 10 points. Each question sits on an illustrated backdrop for its topic (space, sport, nature and so on), with tape-measure yellow accents, with a log-scale bracket strip revealing each answer and its source. Each question carries a different line from Shakespeare using the word twixt. Similar to Wordle-style daily puzzles and calibration quizzes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful, quick, a pub quiz with a stopwatch
+   IDEA a tape measure / pair of callipers: you clamp jaws around the truth
+   PICTURE a log-scale strip with your bracket and the true answer as a pin
+   COLOUR charcoal ground, tape-yellow dominant, signal red accent
+   TYPE Archivo 800 for numbers/titles, Archivo 400 body; LAYOUT single centred column ≤560px */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ea,#17181b);--card:light-dark(#fff,#222328);--ink:light-dark(#17181b,#f3f1ea);--mute:light-dark(#6b6a66,#a4a29b);--y:#f2c230;--r:#e5484d;--g:#2fa36b;--line:light-dark(#e2ddcf,#34353b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-weight:800;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:48px;padding:0 20px;font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:16px max(4vw,14px) 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.bg{position:fixed;inset:0;background-size:100% 100%;opacity:0;transition:opacity .6s ease;z-index:-1}.bg.on{opacity:1}
+.top{background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:14px;padding:8px 14px;margin-bottom:14px;box-shadow:0 6px 24px rgb(0 0 0/.25);display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+.logo i{display:block;width:34px;height:22px;background:repeating-linear-gradient(90deg,#17181b 0 2px,transparent 2px 6px) bottom/100% 8px no-repeat,var(--y);border-radius:4px}
+.pill{font-size:13px;color:var(--mute)}
+.motto{font-style:italic;font-size:14px;color:var(--mute);line-height:1.35;margin:0 0 12px;text-wrap:pretty}.motto span{font-style:normal;font-size:12px;white-space:nowrap}
+.card{box-shadow:0 12px 40px rgb(0 0 0/.3);background:color-mix(in srgb,var(--card) 68%,transparent);-webkit-backdrop-filter:blur(6px) saturate(1.2);backdrop-filter:blur(6px) saturate(1.2);border:1px solid var(--line);border-radius:18px;padding:20px}
+.btn{background:var(--y);color:#17181b;width:100%}.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.dots{display:flex;gap:6px;margin-bottom:14px}.dots b{flex:1;height:6px;border-radius:3px;background:var(--line)}.dots b.on{background:var(--y)}
+</style>
+<div class="bg on"></div><div class="bg"></div>
+<div class="wrap">
+<header class="top"><div class="logo"><i></i>Twixt</div><span class="pill" id="dateLbl" style="white-space:nowrap;flex:none"></span></header>
+<main id="app"></main>
+</div>
+
+<style>
+.hero h1{font-size:clamp(32px,8vw,46px);text-wrap:balance;margin:6px 0 12px}
+.hero p{color:var(--mute);margin:0 0 16px}
+.rules{display:grid;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.rules li{display:flex;gap:10px}.rules li span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--y);color:#17181b;font-weight:800;display:grid;place-items:center;font-size:14px}
+.tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:13px;text-align:center;margin:0 0 18px}
+.tiers div{background:var(--bg);border-radius:8px;padding:6px 2px}.tiers b{display:block;font-size:17px}
+.q{font-size:clamp(21px,5.4vw,27px);font-weight:800;line-height:1.2;text-wrap:balance;margin:6px 0 4px}
+.unit{color:var(--mute);margin-bottom:14px}
+.timer{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.bar{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--y);transition:width .25s linear}
+.bar.low i{background:var(--r)}.secs{font-weight:800;font-variant-numeric:tabular-nums;width:3ch;text-align:right}
+.inputs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:8px}
+label{font-size:13px;color:var(--mute);display:block}
+input{width:100%;font:600 18px Archivo,sans-serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px}
+.read{font-size:13px;min-height:20px;color:var(--mute);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 14px}
+.live{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 14px;padding:10px 14px;background:var(--bg);border-radius:12px}
+.live .big{font-size:28px}
+.err{color:var(--r);font-size:14px;min-height:20px;margin-bottom:8px}
+.strip{position:relative;height:74px;margin:18px 0 8px}
+.axis{position:absolute;left:0;right:0;top:38px;height:12px;background:repeating-linear-gradient(90deg,var(--mute) 0 1px,transparent 1px 10%);opacity:.5}
+.jaw{position:absolute;top:26px;height:36px;background:color-mix(in srgb,var(--y) 55%,transparent);border-left:4px solid var(--y);border-right:4px solid var(--y);border-radius:4px}
+.pin{position:absolute;top:0;width:0;height:66px;border-left:3px solid var(--r)}
+.pin span{position:absolute;top:-2px;left:6px;font-size:13px;font-weight:700;color:var(--r);white-space:nowrap}
+.pin.r span{left:auto;right:6px}
+.result{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 12px}
+.score{font-size:48px;font-weight:800;line-height:1}.score small{font-size:16px;color:var(--mute);font-weight:400}
+.verdict{font-weight:800;font-size:20px}
+.src{font-size:14px;color:var(--mute);margin:0 0 16px}.src a{color:inherit}
+.sum{display:grid;gap:8px;margin:14px 0}
+.row{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;background:var(--bg);border-radius:12px;font-size:14px}
+.row b{font-size:18px}.row .pts{font-weight:800;font-size:18px;white-space:nowrap}
+.total{font-size:clamp(56px,16vw,84px)}
+.share{white-space:pre;font-family:ui-monospace,monospace;background:var(--bg);padding:12px;border-radius:12px;font-size:14px;margin:12px 0}
+.stack2{display:grid;gap:10px}
+.small{font-size:13px;color:var(--mute);margin-top:16px}
+</style>
+
+<script>
+let BANK=[],TW=[];
+{
+const N=5, T=30;let EPOCH,dayNo=1,QS=[],TL=[];
+const TIERS=[[1.2,10],[1.35,9],[1.6,8],[2,7],[3,6],[5,5],[10,4],[100,3],[1e4,2]];
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// ---- daily selection: same 5 for everyone on the same calendar date ----
+const today=new Date();today.setHours(0,0,0,0);
+const key=`${today.getFullYear()}-${today.getMonth()+1}-${today.getDate()}`;
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+// Day n plays questions 5(n-1)…5n-1 in file order, wrapping round when the list runs out.
+function todays(){const s=(dayNo-1)*N;return Array.from({length:N},(_,k)=>BANK[(s+k)%BANK.length])}
+
+function twixtLines(){const s=(dayNo-1)*N;return Array.from({length:N},(_,k)=>TW[(s+k)%TW.length])}
+const motto=l=>`<p class="motto">“${esc(l.t)}” <span>— ${esc(l.w)}${l.s?' '+esc(l.s):''}</span></p>`;
+// ---- original SVG scenes, one per topic (drawn here, so no image licences involved) ----
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const SC={
+Home:()=>`<rect width="400" height="800" fill="#17181b"/><g transform="rotate(-24 200 400)"><rect x="-200" y="330" width="800" height="110" fill="#f2c230"/>${rep(80,i=>`<rect x="${-200+i*10}" y="330" width="2" height="${i%10?18:i%5?28:40}" fill="#17181b"/>`)}<rect x="-200" y="440" width="800" height="10" fill="#b48c14"/></g><circle cx="330" cy="120" r="70" fill="#e5484d" opacity=".9"/><circle cx="60" cy="700" r="110" fill="#2b2d33"/>`,
+Space:()=>{const r=rng(7);return`<defs><radialGradient id="g" cx=".3" cy=".2" r="1"><stop offset="0" stop-color="#2b2f6b"/><stop offset="1" stop-color="#07081a"/></radialGradient><radialGradient id="p" cx=".35" cy=".3"><stop offset="0" stop-color="#f6c76b"/><stop offset="1" stop-color="#a5521f"/></radialGradient></defs><rect width="400" height="800" fill="url(#g)"/>${rep(110,()=>`<circle cx="${r()*400}" cy="${r()*800}" r="${(r()*1.6+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.7+.3).toFixed(2)}"/>`)}<circle cx="300" cy="140" r="70" fill="url(#p)"/><ellipse cx="300" cy="140" rx="125" ry="22" fill="none" stroke="#f2d9a0" stroke-width="7" opacity=".85" transform="rotate(-18 300 140)"/><circle cx="70" cy="690" r="46" fill="#cfd3dc"/><circle cx="56" cy="676" r="9" fill="#a9afbd"/><circle cx="88" cy="708" r="7" fill="#a9afbd"/><circle cx="64" cy="716" r="5" fill="#a9afbd"/>`},
+Geography:()=>`<defs><linearGradient id="s" x2="0" y2="1"><stop offset="0" stop-color="#5ea7db"/><stop offset="1" stop-color="#f3dfb8"/></linearGradient></defs><rect width="400" height="800" fill="url(#s)"/><circle cx="310" cy="150" r="42" fill="#fff4c9"/><path d="M0 520 L90 330 L150 420 L230 240 L330 430 L400 360 V800 H0Z" fill="#7487a2"/><path d="M230 240 L262 302 L246 296 L232 312 L216 296 L200 304Z M90 330 L112 376 L98 370 L86 382 L72 368Z" fill="#fff"/><path d="M0 610 L120 470 L220 560 L300 480 L400 560 V800 H0Z" fill="#4e6b5c"/><path d="M0 690 Q200 620 400 700 V800 H0Z" fill="#2f4a3d"/><path d="M170 800 Q205 720 260 695 Q310 675 400 688 V708 Q315 704 282 726 Q246 752 238 800Z" fill="#8fd0ea"/>`,
+Nature:()=>{const r=rng(3);return`<rect width="400" height="800" fill="#e9f2d0"/><circle cx="80" cy="130" r="50" fill="#fbe38a"/><path d="M0 470 Q120 380 260 450 T400 430 V800 H0Z" fill="#8cc06b"/><path d="M0 580 Q160 500 400 590 V800 H0Z" fill="#5c9a4a"/>${rep(5,i=>{const x=40+i*80,y=470-(i%2)*30;return`<rect x="${x-5}" y="${y}" width="10" height="50" fill="#6b4a2f"/><circle cx="${x}" cy="${y-10}" r="${30+(i%3)*6}" fill="#3f7d3a"/>`})}${rep(40,()=>{const x=r()*400,y=620+r()*170;return`<circle cx="${x}" cy="${y}" r="5" fill="${['#f2c230','#ffffff','#e5484d','#b07ad9'][Math.floor(r()*4)]}"/>`})}<g transform="translate(290 250) rotate(-12)"><ellipse cx="-8" cy="-16" rx="14" ry="10" fill="#fff" opacity=".8"/><ellipse cx="10" cy="-18" rx="14" ry="10" fill="#fff" opacity=".8"/><ellipse cx="0" cy="0" rx="26" ry="16" fill="#f2c230"/><rect x="-8" y="-16" width="6" height="32" fill="#1d1d1f"/><rect x="6" y="-16" width="6" height="32" fill="#1d1d1f"/></g>`},
+Science:()=>`<rect width="400" height="800" fill="#0d3640"/>${rep(60,i=>{const c=i%6,r=Math.floor(i/6),x=c*76+(r%2)*38,y=r*66+20;return`<polygon points="${[0,1,2,3,4,5].map(k=>`${(x+32*Math.cos(k*Math.PI/3+Math.PI/6)).toFixed(1)},${(y+32*Math.sin(k*Math.PI/3+Math.PI/6)).toFixed(1)}`).join(' ')}" fill="none" stroke="#3fb6b2" stroke-width="2" opacity=".25"/>`})}<g transform="translate(200 400)" fill="none" stroke="#9ff0e4" stroke-width="5">${rep(3,i=>`<ellipse rx="150" ry="52" transform="rotate(${i*60})"/>`)}</g><circle cx="200" cy="400" r="26" fill="#f2c230"/><circle cx="350" cy="400" r="11" fill="#e5484d"/><circle cx="125" cy="270" r="11" fill="#e5484d"/>`,
+Sport:()=>`${rep(10,i=>`<rect y="${i*80}" width="400" height="80" fill="${i%2?'#3f8f45':'#4aa250'}"/>`)}<g fill="none" stroke="#fff" stroke-width="5" opacity=".85"><line x1="0" y1="400" x2="400" y2="400"/><circle cx="200" cy="400" r="80"/><rect x="80" y="-5" width="240" height="140"/><rect x="140" y="-5" width="120" height="55"/><rect x="80" y="665" width="240" height="140"/></g><circle cx="200" cy="400" r="7" fill="#fff"/><g transform="translate(290 560)"><circle r="34" fill="#fff"/><polygon points="0,-13 12,-4 8,11 -8,11 -12,-4" fill="#1d1d1f"/></g>`,
+Culture:()=>`<rect width="400" height="800" fill="#2a0d12"/><path d="M110 0 L290 0 L360 680 L40 680Z" fill="#fff3c4" opacity=".14"/><rect y="640" width="400" height="160" fill="#4a2a1a"/><ellipse cx="200" cy="680" rx="150" ry="26" fill="#fff3c4" opacity=".25"/>${rep(6,i=>`<rect x="${i*14}" width="14" height="700" fill="${i%2?'#8c1c26':'#a8232f'}"/><rect x="${400-14-i*14}" width="14" height="700" fill="${i%2?'#8c1c26':'#a8232f'}"/>`)}<rect width="400" height="60" fill="#7a1720"/>${rep(10,i=>`<circle cx="${20+i*40}" cy="60" r="20" fill="#7a1720"/>`)}<rect y="0" width="400" height="10" fill="#f2c230"/>`,
+Money:()=>`<rect width="400" height="800" fill="#123a2c"/>${rep(14,i=>`<line x1="${i*30}" y1="0" x2="${i*30+200}" y2="800" stroke="#1d4d3b" stroke-width="10"/>`)}${[[90,640,9],[200,640,13],[310,640,6],[150,250,4]].map(([x,y,n])=>rep(n,k=>`<ellipse cx="${x}" cy="${y-k*16}" rx="48" ry="15" fill="#b8860b"/><ellipse cx="${x}" cy="${y-k*16-4}" rx="48" ry="15" fill="#f2c230"/>`)).join('')}<circle cx="330" cy="170" r="44" fill="#f2c230" stroke="#b8860b" stroke-width="6"/><text x="330" y="188" text-anchor="middle" font-family="Georgia,serif" font-size="50" font-weight="700" fill="#b8860b">£</text>`,
+Food:()=>`<rect width="400" height="800" fill="#f0b27a"/>${rep(8,i=>`<rect x="${i*50}" y="560" width="25" height="240" fill="#e3995d"/>`)}<rect y="540" width="400" height="20" fill="#c97b3f"/><ellipse cx="200" cy="545" rx="130" ry="22" fill="#fff"/><path d="M120 420 H280 Q278 530 200 540 Q122 530 120 420Z" fill="#fff"/><path d="M280 440 Q330 440 320 480 Q312 510 272 500" fill="none" stroke="#fff" stroke-width="14"/><ellipse cx="200" cy="420" rx="80" ry="14" fill="#8a4b22"/><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"><path d="M170 380 q-20 -40 0 -80 t0 -80"/><path d="M210 370 q-20 -40 0 -80 t0 -80"/><path d="M250 380 q-20 -40 0 -80"/></g><path d="M160 470 h80" stroke="#e5484d" stroke-width="10"/>`,
+Tech:()=>{const r=rng(11);return`<rect width="400" height="800" fill="#0b1730"/>${rep(26,()=>{const x=Math.round(r()*10)*40,y=Math.round(r()*20)*40,d=40+Math.round(r()*3)*40;return`<polyline points="${x},${y} ${x+d},${y} ${x+d},${y+d}" fill="none" stroke="#3a7bd5" stroke-width="3" opacity=".55"/><circle cx="${x+d}" cy="${y+d}" r="6" fill="#6fd3ff"/>`})}<rect x="130" y="330" width="140" height="140" rx="12" fill="#1f3b70" stroke="#6fd3ff" stroke-width="4"/>${rep(6,i=>`<rect x="${144+i*22}" y="312" width="8" height="18" fill="#6fd3ff"/><rect x="${144+i*22}" y="470" width="8" height="18" fill="#6fd3ff"/>`)}<rect x="170" y="370" width="60" height="60" rx="6" fill="#f2c230"/>`}
+};
+let bgOn=0;
+function scene(t){const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">${(SC[t]||SC.Home)()}</svg>`;
+ const layers=document.querySelectorAll('.bg'),next=layers[1-bgOn];if(layers[bgOn].dataset.t===t)return;
+ next.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(svg)}")`;next.dataset.t=t;next.classList.add('on');layers[bgOn].classList.remove('on');bgOn=1-bgOn}
+
+
+
+// ---- numbers ----
+const MULT={k:1e3,thousand:1e3,m:1e6,mn:1e6,million:1e6,b:1e9,bn:1e9,billion:1e9,t:1e12,tn:1e12,trillion:1e12,q:1e15,quadrillion:1e15};
+function parse(s){s=String(s).trim().toLowerCase().replace(/[,£$\s_]/g,'');if(!s)return NaN;
+ const m=s.match(/^(-?\d*\.?\d+(?:e[+-]?\d+)?)([a-z]*)$/);if(!m)return NaN;
+ const k=m[2]?MULT[m[2]]:1;return k?parseFloat(m[1])*k:NaN}
+function fmt(n){if(!isFinite(n))return'—';const a=Math.abs(n);
+ if(a>=1e18)return n.toExponential(2).replace('e+','×10^');
+ const w=[[1e15,' quadrillion'],[1e12,' trillion'],[1e9,' billion'],[1e6,' million']];
+ for(const[v,l]of w)if(a>=v)return +(n/v).toPrecision(4)+l;
+ return n.toLocaleString('en-GB',{maximumFractionDigits:a<10?3:a<1000?2:0})}
+function tierFor(lo,hi){if(lo<=0)return 1;const r=hi/lo;for(const[x,p]of TIERS)if(r<=x)return p;return 1}
+function score(lo,hi,a){return(a>=lo&&a<=hi)?tierFor(lo,hi):0}
+
+// ---- state ----
+let st=store.get('db-'+key)||{i:0,ans:[],done:false};
+const save=()=>{if(!st.practice)store.set('db-'+key,st)};
+let timer=null;
+
+function intro(){
+ scene('Home');app.innerHTML=`<section class="hero card">${motto({t:"At war ’twixt will and will not.",w:"Measure for Measure",s:"2.2"})}<h1>Five numbers. Thirty seconds each. Bracket the truth.</h1>
+ <p>Everyone gets the same five questions today. Give a low and a high guess: miss and you score nothing, hit with a tight bracket and you score big.</p>
+ <ul class="rules"><li><span>1</span>Type a lower and upper bound. Shorthand works: 150m, 2.5bn, 40k, 8e67.</li>
+ <li><span>2</span>You have 30 seconds. When time runs out, whatever's entered is locked in.</li>
+ <li><span>3</span>Score = how many times bigger your high is than your low.</li></ul>
+ <div class="tiers">${[['×1.2',10],['×1.6',8],['×3',6],['×10',4],['×10k',2]].map(([r,p])=>`<div><b>${p}</b>≤${r}</div>`).join('')}</div>
+ <button class="btn" id="go">${st.i?'Continue':'Start today’s five'}</button>
+ <p class="small">Max 50 points a day. Questions drawn from a bank of ${BANK.length}.</p></section>`;
+ $('#go').onclick=ask}
+
+function dots(){return`<div class="dots">${QS.map((_,k)=>`<b class="${k<=st.i?'on':''}"></b>`).join('')}</div>`}
+
+function ask(){
+ const q=QS[st.i];scene(q.topic);if(!st.t0){st.t0=Date.now();save()}let left=Math.max(0,T-Math.floor((Date.now()-st.t0)/1000));
+ app.innerHTML=`<div class="card">${dots()}<div class="pill">Question ${st.i+1} of ${N} · ${esc(q.topic)}</div>
+ <h2 class="q">${esc(q.q)}</h2>${motto(TL[st.i])}<div class="unit">Answer in ${esc(q.unit||'a number')}</div>
+ <div class="timer"><div class="bar" id="bar"><i style="width:${left/T*100}%"></i></div><span class="secs" id="secs">${left}</span></div>
+ <form id="f" novalidate><div class="inputs">
+  <div><label for="lo">Lower bound</label><input id="lo" inputmode="text" autocomplete="off" placeholder="e.g. 100m"><div class="read" id="rlo"></div></div>
+  <div><label for="hi">Upper bound</label><input id="hi" inputmode="text" autocomplete="off" placeholder="e.g. 200m"><div class="read" id="rhi"></div></div>
+ </div>
+ <div class="live"><span>If you're right, you score</span><span class="big" id="pot">–</span></div>
+ <div class="err" id="err"></div><button class="btn" type="submit">Lock it in</button></form></div>`;
+ const lo=$('#lo'),hi=$('#hi');lo.focus();
+ const upd=()=>{const a=parse(lo.value),b=parse(hi.value);$('#rlo').textContent=lo.value?fmt(a):'';$('#rhi').textContent=hi.value?fmt(b):'';
+  $('#pot').textContent=(isFinite(a)&&isFinite(b)&&b>=a)?tierFor(a,b)+' pts':'–'};
+ lo.oninput=hi.oninput=upd;
+ const finish=(force)=>{let a=parse(lo.value),b=parse(hi.value);
+  if(!force){if(!isFinite(a)||!isFinite(b)){$('#err').textContent='Enter both bounds as numbers.';return}
+   if(b<a){$('#err').textContent='Upper bound must be at least the lower bound.';return}}
+  clearInterval(timer);st.t0=0;const ok=isFinite(a)&&isFinite(b)&&b>=a;
+  st.ans[st.i]={lo:ok?a:null,hi:ok?b:null,pts:ok?score(a,b,q.a):0,timeout:!!force&&!ok};save();reveal()};
+ $('#f').onsubmit=e=>{e.preventDefault();finish(false)};
+ clearInterval(timer);timer=setInterval(()=>{left--;$('#secs').textContent=left;const bar=$('#bar');
+  bar.firstChild.style.width=(left/T*100)+'%';bar.classList.toggle('low',left<=10);if(left<=0)finish(true)},1000);if(left<=0)finish(true)}
+
+function strip(q,r){
+ const vals=[q.a];if(r.lo!=null){vals.push(Math.max(r.lo,q.a/1e6),r.hi)}
+ const pos=vals.filter(v=>v>0);let mn=Math.min(...pos),mx=Math.max(...pos);
+ let L=Math.log10(mn),H=Math.log10(mx);const pad=Math.max(.15,(H-L)*.12);L-=pad;H+=pad;
+ const x=v=>Math.min(100,Math.max(0,(Math.log10(Math.max(v,10**L))-L)/(H-L)*100));
+ const jaw=r.lo!=null?`<div class="jaw" style="left:${x(r.lo)}%;width:${Math.max(.8,x(r.hi)-x(r.lo))}%"></div>`:'';
+ const p=x(q.a);return`<div class="strip" aria-hidden="true"><div class="axis"></div>${jaw}<div class="pin ${p>60?'r':''}" style="left:${p}%"><span>${fmt(q.a)}</span></div></div>`}
+
+function reveal(){
+ const q=QS[st.i],r=st.ans[st.i],hit=r.pts>0;scene(q.topic);
+ const v=r.timeout?'Out of time':hit?(r.pts>=9?'Bullseye':r.pts>=6?'Nicely clamped':'Caught it'):'Missed';
+ app.innerHTML=`<div class="card">${dots()}<h2 class="q" style="font-size:19px">${esc(q.q)}</h2>
+ ${strip(q,r)}
+ <div class="result"><div><div class="verdict" style="color:${hit?'var(--g)':'var(--r)'}">${v}</div>
+ <div class="pill">Answer: <b style="color:var(--ink)">${fmt(q.a)} ${esc(q.unit)}</b><br>You said: ${r.lo==null?'nothing':fmt(r.lo)+' – '+fmt(r.hi)}</div></div>
+ <div class="score">${r.pts}<small>/10</small></div></div>
+ <p class="src">Source: <a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.src)}</a></p>
+ <button class="btn" id="nx">${st.i<N-1?'Next question':'See today’s score'}</button></div>`;
+ $('#nx').onclick=()=>{st.i++;if(st.i>=N){st.done=true;save();summary()}else{save();ask()}};$('#nx').focus()}
+
+function summary(){
+ scene('Home');const tot=st.ans.reduce((s,a)=>s+a.pts,0),hits=st.ans.filter(a=>a.pts>0).length;
+ const sq=p=>p===0?'⬛':p>=9?'🟩':p>=6?'🟨':'🟧';
+ const txt=`Twixt ${st.practice?'practice':'#'+dayNo}  ${tot}/50\n${st.ans.map(a=>sq(a.pts)).join('')}  ${hits}/5 bracketed`;
+ const hist=store.get('db-hist')||{};if(!st.practice){hist[key]=tot;store.set('db-hist',hist)}
+ const days=Object.values(hist),avg=days.reduce((a,b)=>a+b,0)/days.length;
+ app.innerHTML=`<div class="card"><div class="pill">Today's total</div><div class="big total">${tot}<small style="font-size:22px;color:var(--mute)"> / 50</small></div>
+ <div class="pill">${hits} of 5 inside your bounds · ${days.length} day${days.length>1?'s':''} played · average ${avg.toFixed(1)}</div>
+ <div class="sum">${QS.map((q,k)=>{const a=st.ans[k];return`<div class="row"><b>${sq(a.pts)}</b><div>${esc(q.q)}<br><span class="pill">${fmt(q.a)} ${esc(q.unit)} · you: ${a.lo==null?'—':fmt(a.lo)+'–'+fmt(a.hi)}</span></div><span class="pts">${a.pts}</span></div>`}).join('')}</div>
+ <div class="share" id="sh"></div>
+ <div class="stack2"><button class="btn" id="cp">Copy result</button><button class="ghost" id="again">Practise with random questions</button></div>
+ <p class="small">New questions at midnight.</p></div>`;
+ $('#sh').textContent=txt;
+ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Select the text above to copy'}};
+ $('#again').onclick=practice}
+
+function practice(){
+ const r=rng(Date.now());const pick=[...BANK].sort(()=>r()-.5).slice(0,N);
+ QS=pick;TL=[...TW].sort(()=>r()-.5).slice(0,N);st={i:0,ans:[],done:false,practice:true};
+ask()}
+
+async function boot(){
+ app.innerHTML='<div class="card">Loading today’s questions…</div>';
+ try{const [q,t]=await Promise.all(['data/questions.json','data/quotes.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u);return r.json()})));
+  BANK=q.questions.map(x=>({id:x.id,topic:x.topic,q:x.question,a:Number(x.answer),unit:x.unit||'',src:x.source||'',url:x.url||'#'}));
+  TW=t.quotes.map(x=>({t:x.text,w:x.work,s:x.scene||''}));
+  const [y,m,d]=q.start_date.split('-').map(Number);EPOCH=new Date(y,m-1,d);
+ }catch(e){app.innerHTML='<div class="card">Couldn’t load the questions. Please refresh.</div>';return}
+ dayNo=Math.max(1,Math.round((today-EPOCH)/864e5)+1);QS=todays();TL=twixtLines();
+ $('#dateLbl').textContent=`#${dayNo} · ${today.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}`;
+ st.done?summary():(st.i&&st.ans[st.i]?reveal():intro())}
+boot();
+}
+</script>
+</body></html>
