@@ -73,7 +73,8 @@ input{width:100%;font:600 18px Archivo,sans-serif;padding:12px;border-radius:12p
 .row{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;background:var(--bg);border-radius:12px;font-size:14px}
 .row b{font-size:18px}.row .pts{font-weight:800;font-size:18px;white-space:nowrap}
 .total{font-size:clamp(56px,16vw,84px)}
-.share{white-space:pre;font:15px/1.5 ui-monospace,monospace;background:var(--bg);padding:12px 14px;border-radius:12px;margin:12px 0 6px}.key{font-size:13px;color:var(--mute);margin:0 0 14px}
+.share{white-space:pre;font:15px/1.5 ui-monospace,monospace;background:var(--bg);padding:12px 14px;border-radius:12px;margin:12px 0 6px}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:90vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
+.key{font-size:13px;color:var(--mute);margin:0 0 14px}
 .stack2{display:grid;gap:10px}
 .small{font-size:13px;color:var(--mute);margin-top:16px}
 </style>
@@ -218,12 +219,19 @@ function summary(){
  <div class="pill">${hits} of 5 inside your bounds · ${days.length} day${days.length>1?'s':''} played · average ${avg.toFixed(1)}</div>
  <div class="sum">${QS.map((q,k)=>{const a=st.ans[k];return`<div class="row"><b>${sq(a.pts)}</b><div>${esc(q.q)}<br><span class="pill">${fmt(q.a)} ${esc(q.unit)} · you: ${a.lo==null?'—':fmt(a.lo)+'–'+fmt(a.hi)}</span></div><span class="pts">${a.pts}</span></div>`}).join('')}</div>
  <div class="share" id="sh"></div><div class="key">🥇 10 · 🥈 8–9 · 🥉 6–7 · ✅ 1–5 · ❌ missed</div>
- <div class="stack2"><button class="btn" id="shr">Share result</button><button class="ghost" id="cp">Copy result</button><button class="ghost" id="again">Practise with random questions</button></div>
+ <div class="stack2"><button class="btn" id="shr">Share result</button><div class="toast" id="toast" role="status" aria-live="polite"></div><button class="ghost" id="again">Practise with random questions</button></div>
  <p class="small">New questions at midnight.</p></div>`;
  $('#sh').textContent=txt;
- const copy=async b=>{try{await navigator.clipboard.writeText(txt);b.textContent='Copied: paste it into WhatsApp'}catch(e){b.textContent='Select the text above to copy'}};
- $('#shr').onclick=async()=>{try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e.name==='AbortError')return}copy($('#shr'))};
- $('#cp').onclick=()=>copy($('#cp'));
+ // Like Wordle: phones open the share sheet (WhatsApp, Messages…); computers copy to the clipboard.
+ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
+ const oldCopy=()=>{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,txt.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok};
+ const copy=()=>{const done=()=>toast('Result copied. Paste it into any chat');
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(done,()=>oldCopy()?done():toast('Couldn’t copy. Select the text above'));
+  else oldCopy()?done():toast('Couldn’t copy. Select the text above')};
+ const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+ $('#shr').onclick=()=>{
+  if(mobile&&navigator.share){navigator.share({text:txt}).catch(e=>{if(e.name!=='AbortError')copy()});return}
+  copy()};
  $('#again').onclick=practice}
 
 function practice(){
