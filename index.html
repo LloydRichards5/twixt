@@ -229,7 +229,6 @@ function summary(){
  <div class="sum">${QS.map((q,k)=>{const a=st.ans[k];return`<div class="row"><b>${sq(a.pts)}</b><div>${esc(q.q)}<br><span class="pill">${fmt(q.a)} ${esc(q.unit)} · you: ${a.lo==null?'—':fmt(a.lo)+'–'+fmt(a.hi)}</span></div><span class="pts">${a.pts}</span></div>`}).join('')}</div>
  <div class="share" id="sh"></div><div class="key">🥇 10 · 🥈 8–9 · 🥉 6–7 · ✅ 1–5 · ❌ missed</div>
  <div class="stack2"><button class="btn" id="shr">Share result</button><div class="toast" id="toast" role="status" aria-live="polite"></div><a class="ghost submit" href="${SUBMIT}">Enjoyed the game? Submit a question for everyone to play!</a><button class="ghost" id="again">Practise with random questions</button></div>
- <p class="small" style="margin-top:8px">Question ideas: Lloyd.richards.5@gmail.com</p>
  <p class="small">New questions at midnight.</p></div>`;
  $('#sh').textContent=txt;
  // Like Wordle: phones open the share sheet (WhatsApp, Messages…); computers copy to the clipboard.
