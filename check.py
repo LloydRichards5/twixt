@@ -8,7 +8,7 @@ import json, sys, datetime as dt
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TOPICS = {"Space", "Geography", "Nature", "Science", "Sport", "Culture", "Money", "Food", "Tech"}
+TOPICS = {"Space", "Geography", "Nature", "Science", "Sport", "Culture", "Money", "Food", "Tech", "Body", "History", "Ocean", "Transport", "Music", "Weather", "Words"}
 N = 5
 problems, notes = [], []
 
