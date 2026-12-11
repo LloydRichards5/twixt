@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Twixt</title>
-<meta name="claude:search" content="A daily estimation game: five questions with exact numeric answers, 100 seconds each to set a lower and upper bound. Tighter brackets that still contain the answer score more, up to 10 points. Each question sits on an illustrated backdrop for its topic (space, sport, nature and so on), with tape-measure yellow accents, with a log-scale bracket strip revealing each answer and its source. Each question carries a different line from Shakespeare using the word twixt. Similar to Wordle-style daily puzzles and calibration quizzes.">
+<meta name="claude:search" content="A daily estimation game: five questions with exact numeric answers, 100 seconds each to set a lower and upper bound. Tighter brackets that still contain the answer score more, up to 10 points. Each question sits on an illustrated backdrop for its topic (space, sport, nature and so on), with tape-measure yellow accents, with a log-scale bracket strip revealing each answer and its source. Players get daily streaks and personal stats. Each question carries a different line from Shakespeare using the word twixt. Similar to Wordle-style daily puzzles and calibration quizzes.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Tangerine:wght@700&family=IM+Fell+English&display=swap" rel="stylesheet">
 <style>
 /* VOICE playful, quick, a pub quiz with a stopwatch
@@ -32,7 +32,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </style>
 <div class="bg on"></div><div class="bg"></div>
 <div class="wrap">
-<header class="top"><div class="logo" id="logo"></div><span class="pill" id="dateLbl" style="white-space:nowrap;flex:none"></span></header>
+<header class="top"><div class="logo" id="logo"></div><div class="hright"><span class="pill" id="dateLbl" style="white-space:nowrap;flex:none"></span><button class="iconbtn" id="statsBtn" aria-label="Your stats" title="Your stats"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="9" width="4" height="12" rx="1"/></svg></button></div></header>
+<div class="modal" id="modal" hidden><div class="sheet card" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mhead"><h2 id="mTitle">Your stats</h2><button class="iconbtn" id="mClose" aria-label="Close">✕</button></div><div id="mBody"></div></div></div>
 <main id="app"></main>
 </div>
 
@@ -75,6 +76,13 @@ input{width:100%;font:600 18px Archivo,sans-serif;padding:12px;border-radius:12p
 .total{font-size:clamp(56px,16vw,84px)}
 .share{white-space:pre;font:15px/1.5 ui-monospace,monospace;background:var(--bg);padding:12px 14px;border-radius:12px;margin:12px 0 6px}.submit{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:10px 16px;border-radius:12px;font-weight:600;text-decoration:none;line-height:1.3}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:90vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
+.hright{display:flex;align-items:center;gap:8px}.iconbtn{min-height:40px;width:40px;padding:0;display:grid;place-items:center;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;font-size:18px}.iconbtn svg{fill:currentColor}
+.modal{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.55);display:grid;place-items:center;padding:16px}.modal[hidden]{display:none}.sheet{width:min(460px,100%);max-height:90vh;overflow:auto;background:var(--card)}.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.mhead h2{font-size:24px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;margin:4px 0 14px}.tiles div{background:var(--bg);border-radius:10px;padding:8px 2px}.tiles b{display:block;font-size:24px;font-weight:800;line-height:1.1}.tiles span{font-size:12px;color:var(--mute);line-height:1.2;display:block}
+.streak{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--y) 25%,transparent);margin-bottom:14px;font-weight:600}.streak b{font-size:26px;font-weight:800}
+.medals{display:flex;justify-content:space-around;margin:0 0 14px;font-size:15px}.medals b{font-size:20px;font-weight:800;margin-left:4px}
+.dist h3{font-size:14px;margin:0 0 6px;color:var(--mute);font-weight:600}.drow{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px;align-items:center;font-size:13px;margin:4px 0}.dbar{background:var(--line);border-radius:4px;color:var(--ink);font-weight:700;text-align:right;padding:2px 6px;min-width:22px;white-space:nowrap}.dbar.on{background:var(--y);color:#17181b}
+@media(max-width:420px){.tiles b{font-size:20px}}
 .key{font-size:13px;color:var(--mute);margin:0 0 14px}
 .stack2{display:grid;gap:10px}
 .small{font-size:13px;color:var(--mute);margin-top:16px}
@@ -217,18 +225,40 @@ function reveal(){
 
 
 
-const SUBMIT='mailto:twixtgamesubmissions@gmail.com?subject='+encodeURIComponent('Twixt: question submission')+'&body='+encodeURIComponent('Question:\n\nExact answer (and unit):\n\nSource (a link if you have one):\n\nYour name (if you’d like a credit):\n');
+const SUBMIT='mailto:twixtgamesuggestions@gmail.com?subject='+encodeURIComponent('Twixt: question submission')+'&body='+encodeURIComponent('Question:\n\nExact answer (and unit):\n\nSource (a link if you have one):\n\nYour name (if you’d like a credit):\n');
+// ---- streaks & stats: kept on this device only (no accounts, no personal data) ----
+const dn=k=>{const[y,m,d]=k.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
+function stats(){
+ const H=Object.entries(store.get('db-hist')||{}).map(([k,v])=>({k,n:dn(k),...(typeof v==='number'?{s:v}:v)})).sort((a,b)=>a.n-b.n);
+ const have=new Set(H.map(h=>h.n));let t=dn(key);if(!have.has(t))t--;let cur=0;while(have.has(t)){cur++;t--}
+ let best=0,run=0,prev=null;for(const h of H){run=prev!==null&&h.n===prev+1?run+1:1;best=Math.max(best,run);prev=h.n}
+ const pts=H.flatMap(h=>h.p||[]),m=x=>pts.filter(x).length;
+ const dist=[0,0,0,0,0];H.forEach(h=>dist[Math.min(4,Math.floor(h.s/10))]++);
+ return{played:H.length,cur,best,avg:H.length?H.reduce((a,h)=>a+h.s,0)/H.length:0,top:H.length?Math.max(...H.map(h=>h.s)):0,
+  hit:pts.length?Math.round(m(p=>p>0)/pts.length*100):null,gold:m(p=>p>=10),silver:m(p=>p>=8&&p<10),bronze:m(p=>p>=6&&p<8),dist,today:H.find(h=>h.k===key)}}
+function statsHTML(S){
+ if(!S.played)return`<p>Play today’s five to start your streak.</p><p class="small">Stats are saved in this browser on this device.</p>`;
+ const mx=Math.max(1,...S.dist),lab=['0–9','10–19','20–29','30–39','40–50'],ti=S.today?Math.min(4,Math.floor(S.today.s/10)):-1;
+ return`<div class="streak"><span style="font-size:26px">🔥</span><span><b>${S.cur}</b> day streak<br><span class="pill">Best: ${S.best} day${S.best===1?'':'s'}</span></span></div>
+ <div class="tiles"><div><b>${S.played}</b><span>played</span></div><div><b>${S.avg.toFixed(1)}</b><span>average</span></div><div><b>${S.top}</b><span>best day</span></div><div><b>${S.hit==null?'–':S.hit+'%'}</b><span>answers caught</span></div></div>
+ <div class="medals"><span>🥇<b>${S.gold}</b></span><span>🥈<b>${S.silver}</b></span><span>🥉<b>${S.bronze}</b></span></div>
+ <div class="dist"><h3>Daily scores</h3>${S.dist.map((c,i)=>`<div class="drow"><span>${lab[i]}</span><div><div class="dbar ${i===ti?'on':''}" style="width:${Math.max(8,c/mx*100)}%">${c}</div></div></div>`).join('')}</div>
+ <p class="small">Stats are saved in this browser on this device, so there’s no account to set up. Clearing your browser data resets them.</p>`}
+function openStats(){$('#mBody').innerHTML=statsHTML(stats());const md=$('#modal');md.hidden=false;$('#mClose').focus()}
+function closeStats(){$('#modal').hidden=true;$('#statsBtn').focus()}
+
 function summary(){
  scene('Home');const tot=st.ans.reduce((s,a)=>s+a.pts,0),hits=st.ans.filter(a=>a.pts>0).length;
  const sq=p=>p>=10?'🥇':p>=8?'🥈':p>=6?'🥉':p>=1?'✅':'❌';
- const txt=`Twixt ${st.practice?'practice':'#'+dayNo}  ${tot}/50\n${st.ans.map(a=>sq(a.pts)).join('')}\ntwixtgame.com`;
- const hist=store.get('db-hist')||{};if(!st.practice){hist[key]=tot;store.set('db-hist',hist)}
- const days=Object.values(hist),avg=days.reduce((a,b)=>a+b,0)/days.length;
+ const hist=store.get('db-hist')||{};if(!st.practice){hist[key]={s:tot,h:hits,p:st.ans.map(a=>a.pts)};store.set('db-hist',hist)}
+ const S=stats();
+ const txt=`Twixt ${st.practice?'practice':'#'+dayNo}  ${tot}/50\n${st.ans.map(a=>sq(a.pts)).join('')}${!st.practice&&S.cur>=2?`\n🔥 ${S.cur}-day streak`:''}\ntwixtgame.com`;
  app.innerHTML=`<div class="card"><div class="pill">Today's total</div><div class="big total">${tot}<small style="font-size:22px;color:var(--mute)"> / 50</small></div>
- <div class="pill">${hits} of 5 inside your bounds · ${days.length} day${days.length>1?'s':''} played · average ${avg.toFixed(1)}</div>
+ <div class="pill">${hits} of 5 inside your range</div>
  <div class="sum">${QS.map((q,k)=>{const a=st.ans[k];return`<div class="row"><b>${sq(a.pts)}</b><div>${esc(q.q)}<br><span class="pill">${fmt(q.a)} ${esc(q.unit)} · you: ${a.lo==null?'—':fmt(a.lo)+'–'+fmt(a.hi)}</span></div><span class="pts">${a.pts}</span></div>`}).join('')}</div>
  <div class="share" id="sh"></div><div class="key">🥇 10 · 🥈 8–9 · 🥉 6–7 · ✅ 1–5 · ❌ missed</div>
  <div class="stack2"><button class="btn" id="shr">Share result</button><div class="toast" id="toast" role="status" aria-live="polite"></div><a class="ghost submit" href="${SUBMIT}">Enjoyed the game? Submit a question for everyone to play!</a><button class="ghost" id="again">Practise with random questions</button></div>
+ <div class="dist-wrap" style="margin-top:20px;border-top:1px solid var(--line);padding-top:16px"><h2 style="font-size:20px;margin-bottom:10px">Your stats</h2>${statsHTML(S)}</div>
  <p class="small">New questions at midnight.</p></div>`;
  $('#sh').textContent=txt;
  // Like Wordle: phones open the share sheet (WhatsApp, Messages…); computers copy to the clipboard.
@@ -249,6 +279,7 @@ function practice(){
 ask()}
 
 async function boot(){
+ $('#statsBtn').onclick=openStats;$('#mClose').onclick=closeStats;$('#modal').onclick=e=>{if(e.target.id==='modal')closeStats()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeStats()});
  $('#logo').innerHTML=LOGO;$('#logo').setAttribute('aria-label','Twixt');
  {const l=document.createElement('link');l.rel='icon';l.href='data:image/svg+xml,'+encodeURIComponent(FAV);document.head.appendChild(l)}
  app.innerHTML='<div class="card">Loading today’s questions…</div>';
