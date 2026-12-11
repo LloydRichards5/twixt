@@ -1,6 +1,6 @@
 # Twixt
 
-A daily estimation game. Everyone gets the same five questions each day and brackets each answer within 30 seconds.
+A daily estimation game. Everyone gets the same five questions each day and brackets each answer within 100 seconds.
 
 ## Files
 
