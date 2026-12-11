@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Twixt</title>
-<meta name="claude:search" content="A daily estimation game: five questions with exact numeric answers, 30 seconds each to set a lower and upper bound. Tighter brackets that still contain the answer score more, up to 10 points. Each question sits on an illustrated backdrop for its topic (space, sport, nature and so on), with tape-measure yellow accents, with a log-scale bracket strip revealing each answer and its source. Each question carries a different line from Shakespeare using the word twixt. Similar to Wordle-style daily puzzles and calibration quizzes.">
+<meta name="claude:search" content="A daily estimation game: five questions with exact numeric answers, 100 seconds each to set a lower and upper bound. Tighter brackets that still contain the answer score more, up to 10 points. Each question sits on an illustrated backdrop for its topic (space, sport, nature and so on), with tape-measure yellow accents, with a log-scale bracket strip revealing each answer and its source. Each question carries a different line from Shakespeare using the word twixt. Similar to Wordle-style daily puzzles and calibration quizzes.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Tangerine:wght@700&family=IM+Fell+English&display=swap" rel="stylesheet">
 <style>
 /* VOICE playful, quick, a pub quiz with a stopwatch
@@ -86,7 +86,7 @@ let BANK=[],TW=[];
 // ---- logo: a ruler whose marks spell "twixt" ----
 const LOGO=`<span class="lb">{</span><span class="lw">Twixt</span><span class="lb">}</span>`;
 const FAV=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#17181b"/><text x="32" y="45" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="38" fill="#f2c230">{T}</text></svg>`;
-const N=5, T=30;let EPOCH,dayNo=1,QS=[],TL=[];
+const N=5, T=100;let EPOCH,dayNo=1,QS=[],TL=[];
 const TIERS=[[1.2,10],[1.35,9],[1.6,8],[2,7],[3,6],[5,5],[10,4],[100,3],[1e4,2]];
 const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&'+({'&':'amp','<':'lt','>':'gt','"':'quot',"'":'#39'}[c])+';');
@@ -153,7 +153,7 @@ function intro(){
  app.innerHTML=`<section class="hero card"><h1>Five questions with exact answers. How confident is your guess?</h1>
  <p>A daily guessing game where your answer is a range. Smaller correct ranges win bigger points.</p>
  <ul class="rules"><li><span>1</span>For each question give a range you think the answer sits in.</li>
- <li><span>2</span>You have 30 seconds. When time runs out, whatever's entered is locked in.</li>
+ <li><span>2</span>You have 100 seconds. When time runs out, whatever's entered is locked in.</li>
  <li><span>3</span>Incorrect ranges score 0. Smaller correct ranges score higher points.</li></ul>
  <div class="tiers">${[['×1.2',10],['×1.6',8],['×3',6],['×10',4],['×10k',2]].map(([r,p])=>`<div><b>${p}</b>≤${r}</div>`).join('')}</div>
  <button class="btn" id="go">${st.i?'Continue':'Start today’s five'}</button>
