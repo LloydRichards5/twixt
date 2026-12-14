@@ -1,0 +1,19 @@
+# Every Monday at 08:00 UK time (09:00 in summer), check how many days of questions are left.
+# If fewer than 14, this run fails and GitHub emails the repository owner.
+name: Weekly question check
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the question bank
+        run: python tools/check.py --fail-if-low --days 14

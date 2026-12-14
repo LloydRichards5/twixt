@@ -8,6 +8,7 @@ A daily estimation game. Everyone gets the same five questions each day and brac
 |---|---|
 | `index.html` | The game itself. You shouldn't need to touch it. |
 | `data/questions.json` | All questions, in the order they'll be played. |
+| `data/practice.json` | Practice-only questions. They never appear as daily questions. |
 | `data/quotes.json` | The Shakespeare "'twixt" lines shown under each question. |
 | `tools/check.py` | Checks the data files and previews upcoming days. |
 | `CNAME` | Tells GitHub Pages to serve the site on twixtgame.com. |
@@ -45,6 +46,16 @@ A daily estimation game. Everyone gets the same five questions each day and brac
 3. Run `python tools/check.py --days 7`, then commit. The site updates within about a minute.
 
 Adding quotes works the same way: add `{"text": "…", "work": "Play name", "scene": "3.2"}` to the end of `quotes.json`.
+
+## Weekly check
+
+`.github/workflows/question-check.yml` runs `check.py` every Monday morning. If fewer than 14 days of new questions are left, the run fails and GitHub emails you. You can also run it by hand from the repository's **Actions** tab.
+
+If the bank ever does run out, the game keeps going by replaying past questions in a shuffled order.
+
+## Practice rounds
+
+After finishing the day, players can practise. To stop practice spoiling future days, it only uses the questions in `practice.json` plus daily questions from days already played. On launch day that means practice-only questions; the pool grows by five each day.
 
 ## Testing locally
 

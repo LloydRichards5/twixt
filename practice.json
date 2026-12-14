@@ -1,0 +1,280 @@
+{
+ "_how_to": "Practice-only questions. They never appear as daily questions. Practice rounds draw from these plus any daily questions from days already played. Add new ones anywhere in the list.",
+ "questions": [
+  {
+   "id": "P1",
+   "topic": "Space",
+   "question": "How many days does the Moon take to orbit the Earth (relative to the stars)?",
+   "answer": 27.3,
+   "unit": "days",
+   "source": "NASA Moon Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "status": "ok",
+   "difficulty": "hard"
+  },
+  {
+   "id": "P2",
+   "topic": "Space",
+   "question": "How many moons does Mars have?",
+   "answer": 2,
+   "unit": "moons",
+   "source": "NASA",
+   "url": "https://en.wikipedia.org/wiki/Moons_of_Mars",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P3",
+   "topic": "Geography",
+   "question": "How tall is Ben Nevis?",
+   "answer": 1345,
+   "unit": "metres",
+   "source": "Ordnance Survey",
+   "url": "https://en.wikipedia.org/wiki/Ben_Nevis",
+   "status": "ok",
+   "difficulty": "hard"
+  },
+  {
+   "id": "P4",
+   "topic": "Geography",
+   "question": "How many counties are there on the island of Ireland?",
+   "answer": 32,
+   "unit": "counties",
+   "source": "Traditional county system",
+   "url": "https://en.wikipedia.org/wiki/Counties_of_Ireland",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P5",
+   "topic": "Geography",
+   "question": "What is the straight-line distance from London to Paris?",
+   "answer": 344,
+   "unit": "km",
+   "source": "Great-circle calculation (city centres)",
+   "url": "https://en.wikipedia.org/wiki/Great-circle_distance",
+   "status": "ok",
+   "difficulty": "hard"
+  },
+  {
+   "id": "P6",
+   "topic": "Nature",
+   "question": "How many eyes do most spiders have?",
+   "answer": 8,
+   "unit": "eyes",
+   "source": "Natural History Museum",
+   "url": "https://en.wikipedia.org/wiki/Spider",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P7",
+   "topic": "Nature",
+   "question": "How many species of penguin are there?",
+   "answer": 18,
+   "unit": "species",
+   "source": "IUCN / commonly cited count",
+   "url": "https://en.wikipedia.org/wiki/Penguin",
+   "status": "ok",
+   "difficulty": "hard"
+  },
+  {
+   "id": "P8",
+   "topic": "Science",
+   "question": "At what temperature does water boil at sea level?",
+   "answer": 212,
+   "unit": "°F",
+   "source": "Standard physics",
+   "url": "https://en.wikipedia.org/wiki/Boiling_point",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P9",
+   "topic": "Science",
+   "question": "How many minutes are in a week?",
+   "answer": 10080,
+   "unit": "minutes",
+   "source": "7 × 24 × 60",
+   "url": "https://en.wikipedia.org/wiki/Week",
+   "status": "ok",
+   "difficulty": "hard"
+  },
+  {
+   "id": "P10",
+   "topic": "Sport",
+   "question": "How many players does a rugby union team have on the pitch?",
+   "answer": 15,
+   "unit": "players",
+   "source": "World Rugby Laws",
+   "url": "https://en.wikipedia.org/wiki/Rugby_union",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P11",
+   "topic": "Sport",
+   "question": "How long is an Olympic swimming pool?",
+   "answer": 50,
+   "unit": "metres",
+   "source": "World Aquatics",
+   "url": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P12",
+   "topic": "Sport",
+   "question": "How many holes are on a standard golf course?",
+   "answer": 18,
+   "unit": "holes",
+   "source": "The R&A",
+   "url": "https://en.wikipedia.org/wiki/Golf_course",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P13",
+   "topic": "Sport",
+   "question": "How many squares are on a chessboard (counting only the 8×8 grid)?",
+   "answer": 64,
+   "unit": "squares",
+   "source": "FIDE Laws of Chess",
+   "url": "https://en.wikipedia.org/wiki/Chessboard",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P14",
+   "topic": "Culture",
+   "question": "How many lines are in a sonnet?",
+   "answer": 14,
+   "unit": "lines",
+   "source": "Encyclopaedia Britannica",
+   "url": "https://en.wikipedia.org/wiki/Sonnet",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P15",
+   "topic": "Culture",
+   "question": "How many people sit on a jury in England and Wales?",
+   "answer": 12,
+   "unit": "jurors",
+   "source": "Juries Act 1974",
+   "url": "https://en.wikipedia.org/wiki/Juries_in_England_and_Wales",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P16",
+   "topic": "Money",
+   "question": "How many sides does a UK 50p coin have?",
+   "answer": 7,
+   "unit": "sides",
+   "source": "The Royal Mint",
+   "url": "https://en.wikipedia.org/wiki/Fifty_pence_(British_coin)",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P17",
+   "topic": "Food",
+   "question": "How many teaspoons are in a tablespoon?",
+   "answer": 3,
+   "unit": "teaspoons",
+   "source": "Standard cooking measures",
+   "url": "https://en.wikipedia.org/wiki/Tablespoon",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P18",
+   "topic": "Tech",
+   "question": "How many bits are in a byte?",
+   "answer": 8,
+   "unit": "bits",
+   "source": "IEC 80000-13",
+   "url": "https://en.wikipedia.org/wiki/Byte",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P19",
+   "topic": "Body",
+   "question": "How many chambers does the human heart have?",
+   "answer": 4,
+   "unit": "chambers",
+   "source": "Gray's Anatomy",
+   "url": "https://en.wikipedia.org/wiki/Heart",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P20",
+   "topic": "History",
+   "question": "How many years did the Second World War last in Europe (1939–1945)?",
+   "answer": 6,
+   "unit": "years",
+   "source": "Imperial War Museums",
+   "url": "https://en.wikipedia.org/wiki/World_War_II",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P21",
+   "topic": "Ocean",
+   "question": "How many oceans are officially recognised by NOAA?",
+   "answer": 5,
+   "unit": "oceans",
+   "source": "NOAA",
+   "url": "https://oceanservice.noaa.gov/facts/howmanyoceans.html",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P22",
+   "topic": "Transport",
+   "question": "How many carriages does a full-length Elizabeth line train have?",
+   "answer": 9,
+   "unit": "carriages",
+   "source": "Transport for London (Class 345)",
+   "url": "https://en.wikipedia.org/wiki/British_Rail_Class_345",
+   "status": "ok",
+   "difficulty": "hard"
+  },
+  {
+   "id": "P23",
+   "topic": "Music",
+   "question": "How many lines are on a musical stave?",
+   "answer": 5,
+   "unit": "lines",
+   "source": "Standard music notation",
+   "url": "https://en.wikipedia.org/wiki/Staff_(music)",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P24",
+   "topic": "Weather",
+   "question": "How many colours are traditionally named in a rainbow?",
+   "answer": 7,
+   "unit": "colours",
+   "source": "Newton's Opticks (1704)",
+   "url": "https://en.wikipedia.org/wiki/Rainbow",
+   "status": "ok",
+   "difficulty": "easy"
+  },
+  {
+   "id": "P25",
+   "topic": "Words",
+   "question": "How many letters are in the English alphabet?",
+   "answer": 26,
+   "unit": "letters",
+   "source": "Standard alphabet",
+   "url": "https://en.wikipedia.org/wiki/English_alphabet",
+   "status": "ok",
+   "difficulty": "easy"
+  }
+ ]
+}

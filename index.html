@@ -89,7 +89,7 @@ input{width:100%;font:600 18px Archivo,sans-serif;padding:12px;border-radius:12p
 </style>
 
 <script>
-let BANK=[],TW=[];
+let BANK=[],TW=[],PRAC=[];
 {
 // ---- logo: a ruler whose marks spell "twixt" ----
 const LOGO=`<span class="lb">{</span><span class="lw">Twixt</span><span class="lb">}</span>`;
@@ -105,7 +105,9 @@ const today=new Date();today.setHours(0,0,0,0);
 const key=`${today.getFullYear()}-${today.getMonth()+1}-${today.getDate()}`;
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 // Day n plays questions 5(n-1)…5n-1 in file order, wrapping round when the list runs out.
-function todays(){const s=(dayNo-1)*N;return Array.from({length:N},(_,k)=>BANK[(s+k)%BANK.length])}
+// If the bank ever runs out, replay past questions in a fresh shuffled order each time round (same for everyone).
+const cycleOrder=c=>{const r=rng(7700+c*104729),ix=BANK.map((_,i)=>i);for(let i=ix.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]]}return ix};
+function todays(){const s=(dayNo-1)*N,L=BANK.length;return Array.from({length:N},(_,k)=>{const p=s+k;return p<L?BANK[p]:BANK[cycleOrder(Math.floor(p/L))[p%L]]})}
 
 function twixtLines(){const s=(dayNo-1)*N;return Array.from({length:N},(_,k)=>TW[(s+k)%TW.length])}
 const motto=l=>`<p class="motto">“${esc(l.t)}” <span>— ${esc(l.w)}${l.s?' '+esc(l.s):''}</span></p>`;
@@ -142,6 +144,28 @@ const MULT={k:1e3,thousand:1e3,m:1e6,mn:1e6,million:1e6,b:1e9,bn:1e9,billion:1e9
 function parse(s){s=String(s).trim().toLowerCase().replace(/[,£$\s_]/g,'');if(!s)return NaN;
  const m=s.match(/^(-?\d*\.?\d+(?:e[+-]?\d+)?)([a-z]*)$/);if(!m)return NaN;
  const k=m[2]?MULT[m[2]]:1;return k?parseFloat(m[1])*k:NaN}
+
+// ---- time answers: for questions in seconds/minutes/hours/days, accept 1h59, 1hr59, 1 hour 59 mins, 4m33s, 1:59:30 … ----
+const TU={seconds:1,minutes:60,hours:3600,days:86400};
+const isTime=q=>q&&TU[q.unit]!==undefined;
+const TMAP=[[/^(d|days?)$/,86400],[/^(h|hrs?|hours?)$/,3600],[/^(m|mins?|minutes?)$/,60],[/^(s|secs?|seconds?)$/,1]];
+function parseTime(raw,unit){
+ const s=String(raw).trim().toLowerCase().replace(/,/g,'').replace(/\band\b/g,' ').replace(/[′']/g,'m').replace(/[″"]/g,'s').trim();
+ if(!s)return NaN;
+ if(/^\d*\.?\d+(e[+-]?\d+)?$/.test(s))return parseFloat(s);           // plain number: already in the question's unit
+ const mult=TU[unit];
+ const c=s.match(/^(\d+):(\d{1,2})(?::(\d{1,2}(?:\.\d+)?))?$/);       // 1:59:30, or 4:33 / 1:59
+ if(c){const sec=c[3]!=null?(+c[1])*3600+(+c[2])*60+parseFloat(c[3]):(unit==='seconds'?(+c[1])*60+(+c[2]):(+c[1])*3600+(+c[2])*60);return sec/mult}
+ const re=/\s*(\d*\.?\d+)\s*([a-z]*)\s*/y;let m,tot=0,last=null,n=0;
+ while(re.lastIndex<s.length&&(m=re.exec(s))){n++;let f=null;
+  if(m[2]){for(const[r,v]of TMAP)if(r.test(m[2]))f=v;if(f==null)return NaN}
+  else{if(last==null)return NaN;f=last===86400?3600:last===3600?60:1}
+  if(last!=null&&f>=last)return NaN;tot+=parseFloat(m[1])*f;last=f}
+ if(!n||re.lastIndex!==s.length&&!m)return NaN;
+ return tot/mult}
+function dur(sec){if(!isFinite(sec))return'';sec=Math.round(sec);const p=[[86400,'d'],[3600,'h'],[60,'min'],[1,'s']],o=[];for(const[v,l]of p){const k=Math.floor(sec/v);if(k){o.push(k+' '+l);sec-=k*v}}return o.join(' ')||'0 s'}
+const parseFor=(q,v)=>isTime(q)?parseTime(v,q.unit):parse(v);
+function fmtQ(q,v){if(!isFinite(v))return'—';if(!isTime(q))return fmt(v);const sec=v*TU[q.unit];return sec>=60?`${fmt(v)} (${dur(sec)})`:fmt(v)}
 function fmt(n){if(!isFinite(n))return'—';const a=Math.abs(n);
  if(a>=1e18)return n.toExponential(2).replace('e+','×10^');
  const w=[[1e15,' quadrillion'],[1e12,' trillion'],[1e9,' billion'],[1e6,' million']];
@@ -184,12 +208,12 @@ function ask(){
  </div>
  ${unitLine(q)}
  <div class="live"><span>If you're right, you score</span><span class="big" id="pot">–</span></div>
- <div class="err" id="err"></div><button class="btn" type="submit">Lock it in</button><p class="hint" style="margin:10px 0 0;text-align:center">Shorthand works: 150m, 2.5bn, 40k, 8e67</p></form></div>`;
+ <div class="err" id="err"></div><button class="btn" type="submit">Lock it in</button><p class="hint" style="margin:10px 0 0;text-align:center">${isTime(q)?'Times work too: 1h 59m, 1:59:30, 4m33s':'Shorthand works: 150m, 2.5bn, 40k, 8e67'}</p></form></div>`;
  const lo=$('#lo'),hi=$('#hi');lo.focus();
- const upd=()=>{const a=parse(lo.value),b=parse(hi.value);$('#rlo').textContent=lo.value?fmt(a):'';$('#rhi').textContent=hi.value?fmt(b):'';
+ const upd=()=>{const a=parseFor(q,lo.value),b=parseFor(q,hi.value);$('#rlo').textContent=lo.value?(isFinite(a)?(isTime(q)?dur(a*TU[q.unit]):fmt(a)):'not recognised'):'';$('#rhi').textContent=hi.value?(isFinite(b)?(isTime(q)?dur(b*TU[q.unit]):fmt(b)):'not recognised'):'';
   $('#pot').textContent=(isFinite(a)&&isFinite(b)&&b>=a)?tierFor(a,b)+' pts':'–'};
  lo.oninput=hi.oninput=upd;
- const finish=(force)=>{let a=parse(lo.value),b=parse(hi.value);
+ const finish=(force)=>{let a=parseFor(q,lo.value),b=parseFor(q,hi.value);
   if(!force){if(!isFinite(a)||!isFinite(b)){$('#err').textContent='Enter both bounds as numbers.';return}
    if(b<a){$('#err').textContent='Upper bound must be at least the lower bound.';return}}
   clearInterval(timer);st.t0=0;const ok=isFinite(a)&&isFinite(b)&&b>=a;
@@ -201,7 +225,7 @@ function ask(){
 // Show the format line only for real measurement units (km, kg, %, £…) or scaled units (billion years),
 // not for plain counts like "species" or "people". A question can override with its own "format" text.
 const MEASURES=new Set(['km','km per second','km/h','km²','metres','metres per second','cm','mm','miles','yards','feet','inches','light years','seconds','minutes','hours','days','weeks','years','kg','grams','tonnes','carats','°C','°F','%','£','£ per hour','$','kcal','calories','Scoville units','beats per minute','litres','acres','hectares','mph']);
-function unitLine(q){const u=q.unit||'';const t=q.format||(MEASURES.has(u)||/\b(thousand|million|billion|trillion)\b/.test(u)||/^\w+ per /.test(u)?`Enter both numbers in <b>${esc(u)}</b>`:'');
+function unitLine(q){const u=q.unit||'';const t=q.format||(isTime(q)?`Enter both in <b>${esc(u)}</b>, or as a time like <b>1h 59m</b>`:MEASURES.has(u)||/\b(thousand|million|billion|trillion)\b/.test(u)||/^\w+ per /.test(u)?`Enter both numbers in <b>${esc(u)}</b>`:'');
  return t?`<div class="units">${q.format?esc(t):t}</div>`:''}
 function strip(q,r,o={}){
  const vals=[q.a];if(r.lo!=null){vals.push(Math.max(r.lo,q.a/1e6),r.hi)}
@@ -217,7 +241,7 @@ function reveal(){
  app.innerHTML=`<div class="card">${dots()}<h2 class="q" style="font-size:19px">${esc(q.q)}</h2>
  ${strip(q,r)}
  <div class="result"><div><div class="verdict" style="color:${hit?'var(--g)':'var(--r)'}">${v}</div>
- <div class="pill">Answer: <b style="color:var(--ink)">${fmt(q.a)} ${esc(q.unit)}</b><br>You said: ${r.lo==null?'nothing':fmt(r.lo)+' – '+fmt(r.hi)}</div></div>
+ <div class="pill">Answer: <b style="color:var(--ink)">${fmtQ(q,q.a)} ${isTime(q)&&q.a*TU[q.unit]>=60?'':esc(q.unit)}</b><br>You said: ${r.lo==null?'nothing':(isTime(q)?dur(r.lo*TU[q.unit])+' – '+dur(r.hi*TU[q.unit]):fmt(r.lo)+' – '+fmt(r.hi))}</div></div>
  <div class="score">${r.pts}<small>/10</small></div></div>
  <p class="src">Source: <a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.src)}</a></p>
  <button class="btn" id="nx">${st.i<N-1?'Next question':'See today’s score'}</button></div>`;
@@ -255,7 +279,7 @@ function summary(){
  const txt=`Twixt ${st.practice?'practice':'#'+dayNo}  ${tot}/50\n${st.ans.map(a=>sq(a.pts)).join('')}${!st.practice&&S.cur>=2?`\n🔥 ${S.cur}-day streak`:''}\ntwixtgame.com`;
  app.innerHTML=`<div class="card"><div class="pill">Today's total</div><div class="big total">${tot}<small style="font-size:22px;color:var(--mute)"> / 50</small></div>
  <div class="pill">${hits} of 5 inside your range</div>
- <div class="sum">${QS.map((q,k)=>{const a=st.ans[k];return`<div class="row"><b>${sq(a.pts)}</b><div>${esc(q.q)}<br><span class="pill">${fmt(q.a)} ${esc(q.unit)} · you: ${a.lo==null?'—':fmt(a.lo)+'–'+fmt(a.hi)}</span></div><span class="pts">${a.pts}</span></div>`}).join('')}</div>
+ <div class="sum">${QS.map((q,k)=>{const a=st.ans[k];return`<div class="row"><b>${sq(a.pts)}</b><div>${esc(q.q)}<br><span class="pill">${isTime(q)?dur(q.a*TU[q.unit]):fmt(q.a)+' '+esc(q.unit)} · you: ${a.lo==null?'—':(isTime(q)?dur(a.lo*TU[q.unit])+'–'+dur(a.hi*TU[q.unit]):fmt(a.lo)+'–'+fmt(a.hi))}</span></div><span class="pts">${a.pts}</span></div>`}).join('')}</div>
  <div class="share" id="sh"></div><div class="key">🥇 10 · 🥈 8–9 · 🥉 6–7 · ✅ 1–5 · ❌ missed</div>
  <div class="stack2"><button class="btn" id="shr">Share result</button><div class="toast" id="toast" role="status" aria-live="polite"></div><a class="ghost submit" href="${SUBMIT}">Enjoyed the game? Submit a question for everyone to play!</a><button class="ghost" id="again">Practise with random questions</button></div>
  <div class="dist-wrap" style="margin-top:20px;border-top:1px solid var(--line);padding-top:16px"><h2 style="font-size:20px;margin-bottom:10px">Your stats</h2>${statsHTML(S)}</div>
@@ -274,7 +298,10 @@ function summary(){
  $('#again').onclick=practice}
 
 function practice(){
- const r=rng(Date.now());const pick=[...BANK].sort(()=>r()-.5).slice(0,N);
+ // Practice only uses questions that can't spoil anything: the practice-only bank, plus daily questions from days already gone.
+ const r=rng(Date.now()),shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const today=new Set(todays().map(q=>q.id)),past=BANK.slice(0,Math.min(BANK.length,(dayNo-1)*N)).filter(q=>!today.has(q.id));
+ const pick=shuffle([...PRAC,...past]).slice(0,N);
  QS=pick;TL=[...TW].sort(()=>r()-.5).slice(0,N);st={i:0,ans:[],done:false,practice:true};
 ask()}
 
@@ -287,6 +314,7 @@ async function boot(){
   BANK=q.questions.map(x=>({id:x.id,topic:x.topic,q:x.question,a:Number(x.answer),unit:x.unit||'',format:x.format||'',src:x.source||'',url:x.url||'#'}));
   TW=t.quotes.map(x=>({t:x.text,w:x.work,s:x.scene||''}));
   const [y,m,d]=q.start_date.split('-').map(Number);EPOCH=new Date(y,m-1,d);
+  try{const p=await fetch('data/practice.json',{cache:'no-cache'}).then(r=>r.json());PRAC=p.questions.map(x=>({id:x.id,topic:x.topic,q:x.question,a:Number(x.answer),unit:x.unit||'',format:x.format||'',src:x.source||'',url:x.url||'#'}))}catch(e){PRAC=[]}
  }catch(e){app.innerHTML='<div class="card">Couldn’t load the questions. Please refresh.</div>';return}
  dayNo=Math.max(1,Math.round((today-EPOCH)/864e5)+1);QS=todays();TL=twixtLines();
  $('#dateLbl').textContent=`#${dayNo} · ${today.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}`;

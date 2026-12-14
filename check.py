@@ -3,6 +3,7 @@
 Run from the project folder:
     python tools/check.py            # check both files
     python tools/check.py --days 7   # also show the next 7 days' questions
+    python tools/check.py --fail-if-low   # used by the Monday GitHub check
 """
 import json, sys, datetime as dt
 from pathlib import Path
@@ -40,6 +41,17 @@ for i, q in enumerate(qs, 1):
     if q.get("status") == "verify":
         notes.append(f"{where}: still marked 'verify': {q.get('question')}")
 
+pfile = ROOT / "data/practice.json"
+if pfile.exists():
+    prac = json.loads(pfile.read_text(encoding="utf-8"))["questions"]
+    daily_text = {q.get("question") for q in qs}
+    for i, q in enumerate(prac, 1):
+        if not isinstance(q.get("answer"), (int, float)) or q["answer"] <= 0:
+            problems.append(f"practice #{i}: answer must be a positive number")
+        if q.get("question") in daily_text:
+            problems.append(f"practice #{i}: also in questions.json (practice questions should be separate)")
+    print(f"{len(prac)} practice-only questions.")
+
 for i, t in enumerate(quotes, 1):
     if not t.get("text") or not t.get("work"):
         problems.append(f"quote #{i}: needs 'text' and 'work'")
@@ -56,12 +68,20 @@ else:
 if len(qs) % N:
     notes.append(f"{len(qs) % N} question(s) beyond a full day: add {N - len(qs) % N} more to fill the last day")
 
+if "--fail-if-low" in sys.argv and left < 14:
+    print("::error::Twixt is running low on questions: add more to data/questions.json")
+    sys.exit(2)
+
 if "--days" in sys.argv:
     n = int(sys.argv[sys.argv.index("--days") + 1])
     for d in range(day_no, day_no + n):
         print(f"\nDay {d}  ({start + dt.timedelta(days=d - 1)})")
         for k in range(N):
-            q = qs[((d - 1) * N + k) % len(qs)]
+            p = (d - 1) * N + k
+            if p >= len(qs):
+                print("  (bank used up: the game replays past questions in a shuffled order)")
+                break
+            q = qs[p]
             print(f"  [{q['topic']}] {q['question']}  →  {q['answer']} {q['unit']}")
 
 for n_ in notes:
